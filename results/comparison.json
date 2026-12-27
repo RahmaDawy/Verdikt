@@ -1,0 +1,1223 @@
+{
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "runs": {
+  "Textbook shelf|with": {
+   "lang": "en",
+   "case": {
+    "idea": "Students in one university building list textbooks they finished with, and others in the building borrow them for a term.",
+    "target_user": "Second-year engineering students",
+    "revenue": "A small fee for each borrowed book"
+   },
+   "prosecution": {
+    "arguments": [
+     {
+      "claim": "Second-year engineering students may not have finished textbooks to list.",
+      "reasoning": "The case file does not state that these students own or have completed textbooks they are willing to share.",
+      "note_ids": [],
+      "assumption": "The case file does not confirm that target users possess finished textbooks."
+     },
+     {
+      "claim": "A small fee per borrowed book may not cover the cost of finding and serving each student.",
+      "reasoning": "The case file gives no figures for the fee or for acquisition and service costs, so each transaction could lose money.",
+      "note_ids": [
+       "N13"
+      ],
+      "assumption": "The fee is low and operational costs are not negligible."
+     },
+     {
+      "claim": "The platform needs both book owners and borrowers in one building to work.",
+      "reasoning": "Borrowers leave if few books are listed, and owners leave if few borrowers appear, so both sides must show up at the same time.",
+      "note_ids": [
+       "N10"
+      ],
+      "assumption": "The building population is too small to guarantee both sides arrive without active recruitment."
+     }
+    ],
+    "exhibits": [
+     {
+      "id": "N10",
+      "title": "A platform that connects two groups needs both of them",
+      "text": "This applies to any app or website that connects people who offer something with people who want it, such as sellers and buyers or workers and customers. Customers leave if they find few providers, and providers leave if they find few customers. At the start both groups are missing. Common ways to begin are one small area, finding the first providers by hand, or giving one group a tool that is useful alone. A plan that expects both groups to arrive by themselves is weak."
+     },
+     {
+      "id": "N13",
+      "title": "Each customer must earn more than they cost",
+      "text": "Compare what one customer pays over time with the cost of finding and serving that customer. Include delivery, support, payment fees and any AI usage. If each customer loses money, growth makes the loss larger. Rough numbers on paper are enough to spot trouble early, as long as guesses are marked as guesses."
+     }
+    ]
+   },
+   "defense": {
+    "arguments": [
+     {
+      "claim": "Second-year engineering students have completed first-year courses and likely own textbooks they no longer need.",
+      "reasoning": "Second-year students have finished at least one year of study, so they are likely to have textbooks from completed courses that they can list.",
+      "note_ids": [],
+      "assumption": "The case file does not state that second-year students own textbooks, but completing first-year courses normally produces textbooks they no longer need.",
+      "responds_to": 1
+     },
+     {
+      "claim": "The fee can be set above the cost of each transaction once those costs are measured.",
+      "reasoning": "The case file gives no fee amount or cost figures, so the fee can be priced to cover acquisition and service costs after testing.",
+      "note_ids": [],
+      "assumption": "The case file does not provide fee or cost figures, so pricing can be adjusted after measuring real transaction costs.",
+      "responds_to": 2
+     },
+     {
+      "claim": "Start with one floor or department so owners and borrowers can reach each other before expanding.",
+      "reasoning": "The two-sided market problem is real, but limiting the launch to one floor or department concentrates both sides in a small reachable group.",
+      "note_ids": [
+       "N10"
+      ],
+      "assumption": "The case file does not say which part of the building will launch first, so one floor or department is assumed as the initial scope.",
+      "responds_to": 3
+     }
+    ],
+    "exhibits": [
+     {
+      "id": "N10",
+      "title": "A platform that connects two groups needs both of them",
+      "text": "This applies to any app or website that connects people who offer something with people who want it, such as sellers and buyers or workers and customers. Customers leave if they find few providers, and providers leave if they find few customers. At the start both groups are missing. Common ways to begin are one small area, finding the first providers by hand, or giving one group a tool that is useful alone. A plan that expects both groups to arrive by themselves is weak."
+     }
+    ]
+   },
+   "question": "How many second-year engineering students in that building have told you they own a first-year textbook they are willing to list?",
+   "answer": "I asked eight classmates. Five already borrow books through a chat group. Nobody has paid a fee.",
+   "verdict": {
+    "decision": "fix",
+    "summary": "The idea targets a real need among second-year engineering students, but the owner has not verified that enough students own textbooks they are willing to list, nor that anyone will pay a fee. The two-sided market problem is manageable if the launch is limited to one floor or department. The owner must test supply and willingness to pay before building anything.",
+    "scores": {
+     "problem": {
+      "score": 6,
+      "reason": "Textbook cost is a real and frequent pain point for students, but the case file contains no evidence that second-year students in this building actually own first-year textbooks they are willing to list."
+     },
+     "market": {
+      "score": 4,
+      "reason": "The target users are reachable in one building, but there is no evidence they will pay. The owner asked eight classmates and nobody has paid a fee. The fee amount and transaction costs are unknown."
+     },
+     "originality": {
+      "score": 5,
+      "reason": "A building-level textbook borrowing service with a fee differs from general campus marketplaces and informal chat groups, but the difference is modest and not clearly meaningful."
+     },
+     "difficulty": {
+      "score": 3,
+      "reason": "Building a simple listing and borrowing system for one building is technically easy. The hard part is getting both sides to participate and collecting payment."
+     }
+    },
+    "strongest_prosecution": {
+     "argument_number": 3,
+     "why": "It correctly identifies the two-sided market flaw: borrowers leave if few books are listed, and owners leave if few borrowers appear. Without solving this, the service cannot work even if the problem is real."
+    },
+    "strongest_defense": {
+     "argument_number": 3,
+     "why": "It offers a concrete way to address the two-sided market problem by starting with one floor or department, which concentrates owners and borrowers in a small, reachable group."
+    },
+    "tests": [
+     {
+      "action": "Post a message in the existing chat group asking classmates to list one first-year textbook they are willing to lend for a term.",
+      "success_sign": "At least three classmates reply with a specific textbook title and condition within three days."
+     },
+     {
+      "action": "Ask five classmates who borrow books through the chat group if they would pay a small fee to borrow a textbook through a building-level service instead.",
+      "success_sign": "At least two say yes and name a fee amount they consider fair."
+     },
+     {
+      "action": "Walk to three engineering department offices or common areas in the building and ask students if they have a first-year textbook they no longer need.",
+      "success_sign": "At least four students show or name a textbook they are willing to list."
+     }
+    ]
+   },
+   "retries": 1
+  },
+  "Textbook shelf|without": {
+   "lang": "en",
+   "case": {
+    "idea": "Students in one university building list textbooks they finished with, and others in the building borrow them for a term.",
+    "target_user": "Second-year engineering students",
+    "revenue": "A small fee for each borrowed book"
+   },
+   "prosecution": {
+    "arguments": [
+     {
+      "claim": "The service only works inside one university building, so the pool of books is too small.",
+      "reasoning": "Students in a single building may not own the textbooks that other students need, limiting how often a match can be made.",
+      "note_ids": [],
+      "assumption": "The case file does not state how many students or books are in the building."
+     },
+     {
+      "claim": "A fee per borrowed book makes students less likely to use the service.",
+      "reasoning": "Students can borrow books for free from the library or share them with friends, so any added cost reduces demand.",
+      "note_ids": [],
+      "assumption": "The case file does not state the fee amount or whether free alternatives exist on campus."
+     },
+     {
+      "claim": "Second-year engineering students may leave the building after their term ends.",
+      "reasoning": "If students move to different buildings or graduate, the local network of lenders and borrowers breaks down quickly.",
+      "note_ids": [],
+      "assumption": "The case file does not state how long students remain in that building."
+     }
+    ],
+    "exhibits": []
+   },
+   "defense": {
+    "arguments": [
+     {
+      "claim": "The building pool can still match students who need the same required engineering textbooks.",
+      "reasoning": "Second-year engineering students in one building often take the same core courses, so they likely need overlapping textbooks even if the building is small.",
+      "note_ids": [],
+      "assumption": "The case file does not state how many students or books are in the building, so I assume required courses create textbook overlap among residents.",
+      "responds_to": 1
+     },
+     {
+      "claim": "A small fee can be lower than the cost of buying or replacing a book, so students may still pay.",
+      "reasoning": "The prosecution assumes any fee reduces demand, but students may prefer a small fee over the full price of a textbook they only need for one term.",
+      "note_ids": [],
+      "assumption": "The case file does not give the fee amount or book prices, so I assume the fee is small enough to remain attractive compared with buying.",
+      "responds_to": 2
+     },
+     {
+      "claim": "The service can limit borrowing to current residents and require return before students leave the building.",
+      "reasoning": "Restricting loans to the current term and requiring return before departure prevents the local network from breaking down when students move or graduate.",
+      "note_ids": [],
+      "assumption": "The case file does not state whether students stay in the building for the full term, so I assume a term-based return rule can be enforced.",
+      "responds_to": 3
+     }
+    ],
+    "exhibits": []
+   },
+   "question": "How many second-year engineering students currently living in that building have you confirmed need at least one of the same required textbooks this term?",
+   "answer": "I asked eight classmates. Five already borrow books through a chat group. Nobody has paid a fee.",
+   "verdict": {
+    "decision": "fix",
+    "summary": "The idea targets a real need among second-year engineering students who share required textbooks, but the owner has not confirmed enough demand inside one building, and no user has shown willingness to pay a fee. The service should be tested before any fee is charged.",
+    "scores": {
+     "problem": {
+      "score": 6,
+      "reason": "Second-year engineering students need required textbooks each term, and sharing them is a familiar behavior. The owner confirmed five of eight classmates already borrow books through a chat group, showing the behavior exists. However, the owner did not confirm how many need the same specific textbooks this term, so the pain is not yet proven at scale."
+     },
+     "market": {
+      "score": 4,
+      "reason": "The users are reachable because they live in one building and take the same courses. But willingness to pay is unproven. The owner asked eight classmates and nobody has paid a fee. Free alternatives such as the library and a chat group already exist, so a paid service faces a high barrier unless it proves clear value."
+     },
+     "originality": {
+      "score": 4,
+      "reason": "A building-level textbook borrowing service is not meaningfully different from what students already do through a chat group or library. The owner has not described a feature that improves matching, trust, or returns beyond the current free behavior."
+     },
+     "difficulty": {
+      "score": 3,
+      "reason": "Building a simple listing and borrowing system for one building is technically easy. The harder part is getting students to list books, agree on returns, and accept a fee, which depends on behavior rather than technology."
+     }
+    },
+    "strongest_prosecution": {
+     "argument_number": 2,
+     "why": "It identifies the central weakness: students already borrow books for free through a chat group, so any fee must compete with zero-cost behavior."
+    },
+    "strongest_defense": {
+     "argument_number": 1,
+     "why": "It points to a plausible advantage: second-year engineering students in one building often take the same core courses, which creates overlapping textbook demand even in a small pool."
+    },
+    "tests": [
+     {
+      "action": "Post a message in the existing class chat group asking second-year engineering students in the building to list the textbook titles they need this term and the titles they are willing to lend.",
+      "success_sign": "At least 15 students reply with matching textbook titles within three days."
+     },
+     {
+      "action": "Ask five students who reply whether they would pay a small fee to borrow a listed book instead of using the free chat group, and record their answer.",
+      "success_sign": "At least two of the five say they would pay a fee."
+     },
+     {
+      "action": "Create a simple shared list or spreadsheet of available textbooks and ask three students to borrow one book through it this week.",
+      "success_sign": "At least two books are borrowed and returned on time without a fee dispute."
+     }
+    ]
+   },
+   "retries": 0
+  },
+  "Dream social network|with": {
+   "lang": "en",
+   "case": {
+    "idea": "A social network where people post their dreams and an AI draws them.",
+    "target_user": "Everyone",
+    "revenue": "Advertising"
+   },
+   "prosecution": {
+    "arguments": [
+     {
+      "claim": "Targeting everyone makes the product hard to design, explain, and spread.",
+      "reasoning": "The case names everyone as the target user, which means no specific group with a shared problem or reachable location has been identified. Without a narrow starting group, feedback will be unclear and early adoption will be weak.",
+      "note_ids": [
+       "N07"
+      ],
+      "assumption": ""
+     },
+     {
+      "claim": "Advertising revenue depends on many people returning often, which this product may not achieve.",
+      "reasoning": "The case relies on advertising, which requires frequent repeat visits to generate meaningful income. A dream-sharing network may be used rarely, so attention may be too low to support the business model.",
+      "note_ids": [
+       "N11"
+      ],
+      "assumption": ""
+     },
+     {
+      "claim": "There is no evidence that people regularly want to share or view dreams.",
+      "reasoning": "The case does not show that users have recently tried to record or share dreams, so the problem may not matter enough to drive usage. Interest expressed as politeness is not proof of demand.",
+      "note_ids": [],
+      "assumption": "The case file contains no user research or evidence of existing demand for dream sharing."
+     }
+    ],
+    "exhibits": [
+     {
+      "id": "N07",
+      "title": "\"Everyone\" is not a target user",
+      "text": "A product for everyone is hard to design, hard to explain and hard to spread. Start with one narrow group that shares the same problem and can be reached in the same place. A small group that truly needs the product gives clearer feedback than a large group that is mildly curious. Expansion can come after the first group stays."
+     },
+     {
+      "id": "N11",
+      "title": "Advertising needs a lot of attention",
+      "text": "Advertising earns a little from each visit, so it depends on many people returning often. A small or rarely used product seldom gathers enough attention for it. Ads can also work against the experience that attracted people. For a narrow audience, charging users or businesses directly is often a clearer first test."
+     }
+    ]
+   },
+   "defense": {
+    "arguments": [
+     {
+      "claim": "The prosecution is right that everyone is too broad a target, so the plan should start with one narrow group that shares a problem and can be reached in one place.",
+      "reasoning": "The case names everyone as the target user, which matches the warning that such a product is hard to design, explain, and spread. Starting with a narrow group gives clearer feedback and easier early adoption before expanding.",
+      "note_ids": [
+       "N07"
+      ],
+      "assumption": "",
+      "responds_to": 1
+     },
+     {
+      "claim": "The prosecution is right that advertising needs frequent repeat visits, so the plan should add charging users or businesses directly as an early revenue test.",
+      "reasoning": "The case relies on advertising, which earns little per visit and depends on high return rates. A dream-sharing network may not draw enough repeat attention, so a direct payment model is a clearer first test for a narrow audience.",
+      "note_ids": [
+       "N11"
+      ],
+      "assumption": "",
+      "responds_to": 2
+     },
+     {
+      "claim": "The prosecution is right that no evidence shows people want to share or view dreams, so the plan should first ask users about the last time they recorded or shared a dream.",
+      "reasoning": "The case offers no proof of recent dream-sharing behavior, so demand is untested. Asking about actual past behavior rather than hypothetical interest will show whether the problem matters enough to drive usage.",
+      "note_ids": [
+       "N01"
+      ],
+      "assumption": "",
+      "responds_to": 3
+     }
+    ],
+    "exhibits": [
+     {
+      "id": "N07",
+      "title": "\"Everyone\" is not a target user",
+      "text": "A product for everyone is hard to design, hard to explain and hard to spread. Start with one narrow group that shares the same problem and can be reached in the same place. A small group that truly needs the product gives clearer feedback than a large group that is mildly curious. Expansion can come after the first group stays."
+     },
+     {
+      "id": "N11",
+      "title": "Advertising needs a lot of attention",
+      "text": "Advertising earns a little from each visit, so it depends on many people returning often. A small or rarely used product seldom gathers enough attention for it. Ads can also work against the experience that attracted people. For a narrow audience, charging users or businesses directly is often a clearer first test."
+     },
+     {
+      "id": "N01",
+      "title": "Ask what people did, not what they would do",
+      "text": "People are polite about new ideas, so \"would you use this?\" gets a cheap yes. Ask about the last time the problem happened: what they did, how long it took, what it cost them. If they cannot recall a recent case, the problem may not matter much to them. An idea supported only by compliments has not been tested yet."
+     }
+    ]
+   },
+   "question": "Can you name one specific group you will target first, and tell me how many people in that group have told you they regularly record or share their dreams?",
+   "answer": "I have not spoken to any users yet. My friends said it sounds cool.",
+   "verdict": {
+    "decision": "drop",
+    "summary": "The owner has not spoken to any users and has no evidence that anyone wants to record or share dreams. The target user is everyone, which means no reachable group exists. Advertising revenue is unlikely without frequent repeat visits, and the owner has not proposed a working alternative. The idea has no proven problem and no proven market.",
+    "scores": {
+     "problem": {
+      "score": 2,
+      "reason": "No evidence shows people regularly record or share dreams. The owner has spoken to zero users. Friends saying it sounds cool is not proof of a painful problem."
+     },
+     "market": {
+      "score": 2,
+      "reason": "Everyone is not a reachable target. No specific group has been identified, and no one has said they will pay or return often enough to support advertising."
+     },
+     "originality": {
+      "score": 4,
+      "reason": "AI image generation and social networks already exist. Combining them for dreams is not shown to be a meaningful difference from what people do today."
+     },
+     "difficulty": {
+      "score": 5,
+      "reason": "Building an AI image generator and a social network is technically feasible but not trivial. Running moderation and content safety for dream content adds operational work."
+     }
+    },
+    "strongest_prosecution": {
+     "argument_number": 3,
+     "why": "It identifies the missing evidence that people want to share or view dreams, which the owner confirmed by admitting they have spoken to no users."
+    },
+    "strongest_defense": {
+     "argument_number": 3,
+     "why": "It correctly identifies that demand is untested and proposes asking users about actual past behavior instead of hypothetical interest."
+    },
+    "tests": [
+     {
+      "action": "Ask 20 people in one specific community, such as a journaling or art forum, whether they have recorded or shared a dream in the past month.",
+      "success_sign": "At least 5 people say they have recorded or shared a dream in the past month."
+     },
+     {
+      "action": "Show a mockup of the dream-sharing feed to 10 people from that same community and ask if they would use it weekly.",
+      "success_sign": "At least 4 people say they would use it weekly."
+     },
+     {
+      "action": "Post the idea in one niche online group where people discuss sleep, journaling, or creativity and count how many people ask to join a waitlist.",
+      "success_sign": "At least 10 people ask to join a waitlist within seven days."
+     }
+    ]
+   },
+   "retries": 1
+  },
+  "Dream social network|without": {
+   "lang": "en",
+   "case": {
+    "idea": "A social network where people post their dreams and an AI draws them.",
+    "target_user": "Everyone",
+    "revenue": "Advertising"
+   },
+   "prosecution": {
+    "arguments": [
+     {
+      "claim": "A dream-based social network will struggle to attract daily users because dreams are rarely worth sharing.",
+      "reasoning": "Most people forget their dreams quickly, and many dreams lack narrative or visual interest, so the platform may not sustain regular engagement.",
+      "note_ids": [],
+      "assumption": "The case file does not provide evidence that users will post dreams regularly."
+     },
+     {
+      "claim": "Advertising revenue depends on scale that this niche product is unlikely to reach.",
+      "reasoning": "Advertisers pay for large, active audiences with clear interests, and a dream-sharing app may not deliver either.",
+      "note_ids": [],
+      "assumption": "The case file does not state any existing user base, partnerships, or ad commitments."
+     },
+     {
+      "claim": "AI-generated dream images raise copyright and privacy risks that could expose the platform to legal liability.",
+      "reasoning": "Users may describe dreams containing recognizable people, brands, or copyrighted scenes, and the AI output could infringe on those rights.",
+      "note_ids": [],
+      "assumption": "The case file does not describe any content moderation, licensing, or legal safeguards."
+     }
+    ],
+    "exhibits": []
+   },
+   "defense": {
+    "arguments": [
+     {
+      "claim": "Forgetting dreams quickly is common for any new social habit, not unique to this app.",
+      "reasoning": "Many social platforms start with infrequent posting and build daily use over time as users form routines.",
+      "note_ids": [],
+      "assumption": "The case file does not state how often users will post or how the app will encourage habit formation.",
+      "responds_to": 1
+     },
+     {
+      "claim": "Niche audiences can still attract advertisers when user interests are specific and measurable.",
+      "reasoning": "Advertisers often pay for targeted segments rather than only mass scale, and dream content can signal clear interests.",
+      "note_ids": [],
+      "assumption": "The case file does not provide advertiser requirements or audience size estimates.",
+      "responds_to": 2
+     },
+     {
+      "claim": "The legal risk is real but can be reduced by adding clear user terms and content moderation.",
+      "reasoning": "Requiring users to accept liability for their dream descriptions and screening outputs for recognizable brands or people lowers exposure.",
+      "note_ids": [],
+      "assumption": "The case file does not describe any existing terms of service, moderation policy, or legal review process.",
+      "responds_to": 3
+     }
+    ],
+    "exhibits": []
+   },
+   "question": "How many people have you shown the app idea to, and how many said they would post a dream at least once a week?",
+   "answer": "I have not spoken to any users yet. My friends said it sounds cool.",
+   "verdict": {
+    "decision": "drop",
+    "summary": "The owner has not spoken to any users. Friends saying an idea sounds cool is not evidence. The problem and market scores are weak because the target user is everyone and there is no proof anyone will post dreams weekly. Advertising revenue requires scale that has not been demonstrated. The legal risk is real but not the main reason to drop.",
+    "scores": {
+     "problem": {
+      "score": 3,
+      "reason": "Dreams are often forgotten and lack narrative or visual interest. No user evidence shows this is a frequent or painful problem."
+     },
+     "market": {
+      "score": 3,
+      "reason": "Everyone is not a reachable target user. Advertising needs a large active audience, and no evidence shows this niche product can reach one."
+     },
+     "originality": {
+      "score": 4,
+      "reason": "AI image generation and social networks already exist. Combining them for dreams is not a meaningful difference without proof users want it."
+     },
+     "difficulty": {
+      "score": 6,
+      "reason": "Building an AI image generator and a social network is technically hard, but the bigger problem is that no one has shown they will use it."
+     }
+    },
+    "strongest_prosecution": {
+     "argument_number": 1,
+     "why": "It directly attacks the core assumption that people will regularly share dreams, which the owner has not tested."
+    },
+    "strongest_defense": {
+     "argument_number": 3,
+     "why": "It acknowledges the legal risk and proposes a concrete mitigation, though it does not prove users will post."
+    },
+    "tests": [
+     {
+      "action": "Ask ten people who are not friends to write down one dream from last week and say whether they would post it publicly with an AI drawing.",
+      "success_sign": "At least four of the ten say they would post a dream at least once a week."
+     },
+     {
+      "action": "Create a simple landing page describing the app and ask visitors to enter an email to get early access.",
+      "success_sign": "At least twenty visitors give their email in one week."
+     },
+     {
+      "action": "Post a mock-up of an AI-drawn dream in three online communities where people discuss dreams or art, and count how many ask how to join.",
+      "success_sign": "At least fifteen people ask how to join or sign up."
+     }
+    ]
+   },
+   "retries": 0
+  },
+  "Clinic no-show calls|with": {
+   "lang": "en",
+   "case": {
+    "idea": "A service that phones patients the day before a dental appointment and fills cancelled slots from a waiting list.",
+    "target_user": "Small dental clinics with one receptionist",
+    "revenue": "A monthly subscription paid by the clinic"
+   },
+   "prosecution": {
+    "arguments": [
+     {
+      "claim": "A monthly subscription lacks a repeating benefit because filling a cancelled slot is a one-time event.",
+      "reasoning": "The service only adds value when a cancellation occurs, so the clinic receives no new or continuous benefit each month, giving customers a reason to cancel after their first use.",
+      "note_ids": [
+       "N09"
+      ],
+      "assumption": ""
+     },
+     {
+      "claim": "The service connects clinics with waiting-list patients but gives no reason for patients to keep using it after the first booking.",
+      "reasoning": "Once a patient learns the clinic's contact details and secures an appointment, they can book directly in the future, removing the need for the service.",
+      "note_ids": [
+       "N12"
+      ],
+      "assumption": ""
+     },
+     {
+      "claim": "The case file gives no channel to reach small dental clinics with one receptionist.",
+      "reasoning": "Without naming where these clinics gather or how the service will contact them, acquiring the first customers remains unproven.",
+      "note_ids": [
+       "N14"
+      ],
+      "assumption": ""
+     }
+    ],
+    "exhibits": [
+     {
+      "id": "N09",
+      "title": "Subscriptions need a repeating benefit",
+      "text": "A subscription fits when the user gains something new or continuous each period. If the need ends after one use, people cancel, and a one-time price may be fairer. Check what brings the user back in the second and third month. New sign-ups can hide the fact that earlier customers are leaving."
+     },
+     {
+      "id": "N12",
+      "title": "Taking a commission fails if people can deal directly",
+      "text": "Some platforms earn a commission, which is a percentage or fee taken from each sale, booking or service. This works while the platform is useful every time, for example by protecting payment, arranging times or building trust. After the first booking, the customer and the provider know each other and can agree directly to avoid the fee. Ask why they would use the platform for the second booking. If there is no answer, choose another way to charge."
+     },
+     {
+      "id": "N14",
+      "title": "A good product still needs a path to people",
+      "text": "Many projects plan the product and leave \"marketing\" as one line. Name the first place where target users already gather and how you will reach them there. Existing access, such as belonging to the community or having a partner, is a real advantage. A channel that works for a big brand may be too costly for a new project."
+     }
+    ]
+   },
+   "defense": {
+    "arguments": [
+     {
+      "claim": "Monthly subscription provides continuous benefit by filling every cancellation as it occurs, not just once.",
+      "reasoning": "The service phones patients day before each appointment and fills cancelled slots whenever they happen, giving the clinic recurring value each month rather than a single one-time event.",
+      "note_ids": [
+       "N09"
+      ],
+      "assumption": "",
+      "responds_to": 1
+     },
+     {
+      "claim": "Patients keep using the service because clinics control booking and patients do not receive direct contact details.",
+      "reasoning": "The service remains the intermediary for every appointment, so patients cannot bypass it to book directly after learning clinic details.",
+      "note_ids": [],
+      "assumption": "The service does not share clinic contact details with patients and manages all booking communication.",
+      "responds_to": 2
+     },
+     {
+      "claim": "No acquisition channel is named in the case file, so reaching small dental clinics remains unproven.",
+      "reasoning": "The case file identifies small dental clinics with one receptionist as the target user but does not state where they gather or how the service will contact them.",
+      "note_ids": [
+       "N14"
+      ],
+      "assumption": "No channel exists beyond what is written in the case file.",
+      "responds_to": 3
+     }
+    ],
+    "exhibits": [
+     {
+      "id": "N09",
+      "title": "Subscriptions need a repeating benefit",
+      "text": "A subscription fits when the user gains something new or continuous each period. If the need ends after one use, people cancel, and a one-time price may be fairer. Check what brings the user back in the second and third month. New sign-ups can hide the fact that earlier customers are leaving."
+     },
+     {
+      "id": "N14",
+      "title": "A good product still needs a path to people",
+      "text": "Many projects plan the product and leave \"marketing\" as one line. Name the first place where target users already gather and how you will reach them there. Existing access, such as belonging to the community or having a partner, is a real advantage. A channel that works for a big brand may be too costly for a new project."
+     }
+    ]
+   },
+   "question": "Have you spoken to small dental clinics with one receptionist, and if so, how many said they would pay a monthly subscription for this service?",
+   "answer": "I work at a clinic. We do this by hand on paper. The owner agreed to pay for a one-month trial.",
+   "verdict": {
+    "decision": "fix",
+    "summary": "The idea addresses a real operational pain for small dental clinics, but the owner has not proven willingness to pay a monthly subscription. The one-month trial agreement is not evidence of recurring revenue. The prosecution's strongest point is argument 3. The defense's strongest point is argument 1.",
+    "scores": {
+     "problem": {
+      "score": 7,
+      "reason": "Cancelled slots are a frequent and painful loss for small clinics with one receptionist who manage phones and paper by hand."
+     },
+     "market": {
+      "score": 4,
+      "reason": "Only one clinic owner agreed to a one-month trial. There is no evidence that clinics will pay a monthly subscription or that the target users are reachable."
+     },
+     "originality": {
+      "score": 5,
+      "reason": "Automating phone calls and waiting-list filling is a meaningful difference from paper, but the core task is already done manually by clinics."
+     },
+     "difficulty": {
+      "score": 4,
+      "reason": "Building phone automation and a waiting list is technically straightforward, but running it reliably and acquiring clinics is the harder part."
+     }
+    },
+    "strongest_prosecution": {
+     "argument_number": 3,
+     "why": "The case file and owner answer name no channel to reach small dental clinics, so customer acquisition remains unproven."
+    },
+    "strongest_defense": {
+     "argument_number": 1,
+     "why": "Filling every cancellation as it occurs gives the clinic recurring value each month rather than a single one-time benefit."
+    },
+    "tests": [
+     {
+      "action": "Ask the clinic owner to sign a written agreement to pay a set monthly fee after the one-month trial ends.",
+      "success_sign": "The owner signs the agreement before the trial starts."
+     },
+     {
+      "action": "Call ten other small dental clinics with one receptionist and ask if they lose money from cancelled slots and would try a phone service.",
+      "success_sign": "At least four say they have the problem and would try the service."
+     },
+     {
+      "action": "Track how many cancelled slots the clinic fills through the service during the one-month trial.",
+      "success_sign": "The service fills at least three cancelled slots in the month."
+     }
+    ]
+   },
+   "retries": 0
+  },
+  "Clinic no-show calls|without": {
+   "lang": "en",
+   "case": {
+    "idea": "A service that phones patients the day before a dental appointment and fills cancelled slots from a waiting list.",
+    "target_user": "Small dental clinics with one receptionist",
+    "revenue": "A monthly subscription paid by the clinic"
+   },
+   "prosecution": {
+    "arguments": [
+     {
+      "claim": "Small clinics with one receptionist may not afford a monthly subscription.",
+      "reasoning": "A single receptionist clinic likely operates on tight margins, and adding a recurring fee could exceed what they are willing or able to pay.",
+      "note_ids": [],
+      "assumption": "The case file does not state the subscription price or clinic budgets."
+     },
+     {
+      "claim": "Patients may not answer or trust an automated phone call.",
+      "reasoning": "Unrecognized numbers often go unanswered, and patients may view an unsolicited call about their appointment as spam or a scam.",
+      "note_ids": [],
+      "assumption": "The case file does not specify caller ID, message content, or patient consent."
+     },
+     {
+      "claim": "The waiting list may not fill slots quickly enough to prevent lost revenue.",
+      "reasoning": "Calling patients the day before leaves little time for them to rearrange schedules, travel, or confirm attendance before the appointment time.",
+      "note_ids": [],
+      "assumption": "The case file does not state how far in advance cancellations occur or patient availability."
+     }
+    ],
+    "exhibits": []
+   },
+   "defense": {
+    "arguments": [
+     {
+      "claim": "A monthly subscription can be priced low enough for a one-receptionist clinic to afford.",
+      "reasoning": "The prosecution assumes tight margins but gives no price or cost figure, so affordability cannot be judged from the case file.",
+      "note_ids": [],
+      "assumption": "The subscription fee can be set below the value of one filled appointment slot.",
+      "responds_to": 1
+     },
+     {
+      "claim": "Patients may answer calls from a number they recognize as their clinic.",
+      "reasoning": "The prosecution treats all calls as unrecognized, but the service can display the clinic's own caller ID so patients see a familiar number.",
+      "note_ids": [],
+      "assumption": "The phone system can show the clinic's caller ID to patients.",
+      "responds_to": 2
+     },
+     {
+      "claim": "Same-day cancellation calls still give patients enough time to travel to a local clinic.",
+      "reasoning": "The prosecution assumes patients cannot rearrange schedules, but most dental patients live nearby and can reach the clinic within hours.",
+      "note_ids": [],
+      "assumption": "Patients are located within reasonable travel distance of the clinic.",
+      "responds_to": 3
+     }
+    ],
+    "exhibits": []
+   },
+   "question": "Have you spoken with small dental clinics about paying a monthly subscription for this service, and if so, how many said they would buy it?",
+   "answer": "I work at a clinic. We do this by hand on paper. The owner agreed to pay for a one-month trial.",
+   "verdict": {
+    "decision": "fix",
+    "summary": "The idea addresses a real operational pain point for small dental clinics, but there is no evidence that clinics will pay a monthly subscription. Only one clinic owner agreed to a one-month trial, which does not prove willingness to pay. The defense's affordability argument lacks a price figure. The caller ID rebuttal is plausible but untested. The timing concern remains because same-day slots require patients to travel on short notice.",
+    "scores": {
+     "problem": {
+      "score": 6,
+      "reason": "Missed appointments and empty slots are a real and frequent problem for small clinics, and the owner confirms they manage a waiting list by hand on paper."
+     },
+     "market": {
+      "score": 4,
+      "reason": "Small clinics are reachable, but there is no evidence they will pay a monthly subscription. One trial agreement is not proof of paying demand."
+     },
+     "originality": {
+      "score": 5,
+      "reason": "Automating a manual paper waiting list is a meaningful difference for this user, but reminder and waitlist tools already exist in broader practice management software."
+     },
+     "difficulty": {
+      "score": 4,
+      "reason": "Building phone calling, calendar integration, and a waiting list queue is technically straightforward, but running it requires handling clinic schedules and patient consent."
+     }
+    },
+    "strongest_prosecution": {
+     "argument_number": 1,
+     "why": "It directly challenges the revenue model with a specific user constraint: tight margins at a one-receptionist clinic."
+    },
+    "strongest_defense": {
+     "argument_number": 2,
+     "why": "It offers a concrete way to solve the trust problem by displaying the clinic's own caller ID, which is testable and specific."
+    },
+    "tests": [
+     {
+      "action": "Call ten small dental clinics in your area, explain the service and a proposed monthly price, and ask if they would sign a paid contract after a free trial.",
+      "success_sign": "At least three clinics say they would sign a paid contract after the trial."
+     },
+     {
+      "action": "Run the one-month trial at your clinic and record how many patients answer the automated call, how many confirm, and how many cancelled slots are filled.",
+      "success_sign": "At least half of the called patients answer and at least one cancelled slot is filled from the waiting list during the trial."
+     },
+     {
+      "action": "Show the clinic's caller ID to ten patients who receive a call and ask whether they recognize the number and trust the call.",
+      "success_sign": "At least seven patients say they recognize the number and trust the call."
+     }
+    ]
+   },
+   "retries": 0
+  },
+  "Home tutor marketplace|with": {
+   "lang": "en",
+   "case": {
+    "idea": "A website where parents find home tutors and book lessons.",
+    "target_user": "Parents of secondary school students",
+    "revenue": "A commission on every lesson"
+   },
+   "prosecution": {
+    "arguments": [
+     {
+      "claim": "Parents and tutors will book directly after the first lesson to avoid the commission.",
+      "reasoning": "Once contact details are exchanged, neither side has a reason to keep paying a fee for repeat lessons.",
+      "note_ids": [
+       "N12"
+      ],
+      "assumption": ""
+     },
+     {
+      "claim": "The site will struggle to attract tutors and parents at the same time.",
+      "reasoning": "A two-sided marketplace needs both groups present from the start, and neither side will join if the other is missing.",
+      "note_ids": [
+       "N10"
+      ],
+      "assumption": ""
+     },
+     {
+      "claim": "Parents already use free and familiar ways to find tutors.",
+      "reasoning": "Word of mouth, school notices and personal networks cost nothing and are already trusted, so the website must offer a clear advantage to change behavior.",
+      "note_ids": [
+       "N04"
+      ],
+      "assumption": ""
+     }
+    ],
+    "exhibits": [
+     {
+      "id": "N12",
+      "title": "Taking a commission fails if people can deal directly",
+      "text": "Some platforms earn a commission, which is a percentage or fee taken from each sale, booking or service. This works while the platform is useful every time, for example by protecting payment, arranging times or building trust. After the first booking, the customer and the provider know each other and can agree directly to avoid the fee. Ask why they would use the platform for the second booking. If there is no answer, choose another way to charge."
+     },
+     {
+      "id": "N10",
+      "title": "A platform that connects two groups needs both of them",
+      "text": "This applies to any app or website that connects people who offer something with people who want it, such as sellers and buyers or workers and customers. Customers leave if they find few providers, and providers leave if they find few customers. At the start both groups are missing. Common ways to begin are one small area, finding the first providers by hand, or giving one group a tool that is useful alone. A plan that expects both groups to arrive by themselves is weak."
+     },
+     {
+      "id": "N04",
+      "title": "People already have a free or familiar way to do this",
+      "text": "The main competitor is often what people do today: a phone, a chat group, a friend, paper, or doing nothing. These are free and familiar, so a new product must be clearly better to make people change. Saying that there are no competitors usually means this habit was overlooked. Compare the idea with the user's present solution, not only with similar products."
+     }
+    ]
+   },
+   "defense": {
+    "arguments": [
+     {
+      "claim": "The site can keep both sides returning by holding payment and handling scheduling after the first lesson.",
+      "reasoning": "The prosecution says parents and tutors will bypass the site once they have contact details. This is true only if the site adds nothing after introduction. Keeping payment processing and scheduling on the platform gives a reason to keep using it.",
+      "note_ids": [
+       "N12"
+      ],
+      "assumption": "",
+      "responds_to": 1
+     },
+     {
+      "claim": "Start in one small area and recruit the first tutors by hand before opening to parents.",
+      "reasoning": "The prosecution is right that a two-sided marketplace needs both sides at once. A narrow local launch with manually recruited tutors solves the empty-market problem instead of waiting for both groups to arrive.",
+      "note_ids": [
+       "N10"
+      ],
+      "assumption": "",
+      "responds_to": 2
+     },
+     {
+      "claim": "Verified tutor profiles and lesson reviews give parents a reason to switch from word of mouth.",
+      "reasoning": "The prosecution notes free familiar options exist. The site can compete by offering verified identities and visible feedback, which personal networks do not reliably provide.",
+      "note_ids": [
+       "N04"
+      ],
+      "assumption": "",
+      "responds_to": 3
+     }
+    ],
+    "exhibits": [
+     {
+      "id": "N10",
+      "title": "A platform that connects two groups needs both of them",
+      "text": "This applies to any app or website that connects people who offer something with people who want it, such as sellers and buyers or workers and customers. Customers leave if they find few providers, and providers leave if they find few customers. At the start both groups are missing. Common ways to begin are one small area, finding the first providers by hand, or giving one group a tool that is useful alone. A plan that expects both groups to arrive by themselves is weak."
+     },
+     {
+      "id": "N12",
+      "title": "Taking a commission fails if people can deal directly",
+      "text": "Some platforms earn a commission, which is a percentage or fee taken from each sale, booking or service. This works while the platform is useful every time, for example by protecting payment, arranging times or building trust. After the first booking, the customer and the provider know each other and can agree directly to avoid the fee. Ask why they would use the platform for the second booking. If there is no answer, choose another way to charge."
+     },
+     {
+      "id": "N04",
+      "title": "People already have a free or familiar way to do this",
+      "text": "The main competitor is often what people do today: a phone, a chat group, a friend, paper, or doing nothing. These are free and familiar, so a new product must be clearly better to make people change. Saying that there are no competitors usually means this habit was overlooked. Compare the idea with the user's present solution, not only with similar products."
+     }
+    ]
+   },
+   "question": "Have you spoken to parents of secondary school students about how they currently find tutors, and what did they say?",
+   "answer": "Two tutors I know said they would join. I have not asked parents.",
+   "verdict": {
+    "decision": "fix",
+    "summary": "The idea addresses a real need, but the owner has not spoken to parents, so the problem and market scores cannot rise above doubtful. The defense answers the main risks, but they remain untested claims.",
+    "scores": {
+     "problem": {
+      "score": 5,
+      "reason": "Finding a tutor is a common need for parents of secondary school students, but the owner has not spoken to any parents to confirm how painful or frequent it is."
+     },
+     "market": {
+      "score": 5,
+      "reason": "Parents are reachable and may pay for tutoring, but the owner has no evidence from parents about willingness to pay a commission or use a website."
+     },
+     "originality": {
+      "score": 5,
+      "reason": "Tutor-matching websites already exist. Verified profiles and reviews are a difference, but not a large or proven one."
+     },
+     "difficulty": {
+      "score": 6,
+      "reason": "Building a booking and payment site is straightforward, but running a two-sided marketplace and preventing off-platform deals is hard."
+     }
+    },
+    "strongest_prosecution": {
+     "argument_number": 3,
+     "why": "It identifies that parents already have free, trusted ways to find tutors, which the owner has not disproven."
+    },
+    "strongest_defense": {
+     "argument_number": 2,
+     "why": "Starting in one small area with hand-recruited tutors is a practical way to solve the two-sided launch problem."
+    },
+    "tests": [
+     {
+      "action": "Interview five parents of secondary school students about how they found their last tutor and whether they would pay a booking commission.",
+      "success_sign": "At least three parents say they would consider paying a commission for a verified tutor."
+     },
+     {
+      "action": "Ask three local tutors if they would list their availability on a local website for free.",
+      "success_sign": "At least two tutors agree to list and share their contact details."
+     },
+     {
+      "action": "Post a simple landing page in one local parent group offering verified tutor profiles and track sign-ups.",
+      "success_sign": "At least ten parents leave an email address within seven days."
+     }
+    ]
+   },
+   "retries": 0
+  },
+  "Home tutor marketplace|without": {
+   "lang": "en",
+   "case": {
+    "idea": "A website where parents find home tutors and book lessons.",
+    "target_user": "Parents of secondary school students",
+    "revenue": "A commission on every lesson"
+   },
+   "prosecution": {
+    "arguments": [
+     {
+      "claim": "Parents may not trust tutors found through a website without verified background checks.",
+      "reasoning": "The case file does not mention any screening, identity verification, or safety vetting process for tutors, so parents have no assurance that the people entering their homes are safe.",
+      "note_ids": [],
+      "assumption": "The platform does not perform background checks or identity verification on tutors."
+     },
+     {
+      "claim": "Secondary school students may not want lessons at home after a full school day.",
+      "reasoning": "The target users are parents of secondary school students, who often have heavy academic and extracurricular schedules, making home lessons an unattractive addition to their routine.",
+      "note_ids": [],
+      "assumption": "Students have limited time and energy after school for additional in-person lessons."
+     },
+     {
+      "claim": "A commission-only revenue model may not cover customer acquisition and platform operating costs.",
+      "reasoning": "The case file describes revenue solely as a commission on every lesson, with no mention of pricing, volume, or margins needed to sustain marketing and technology expenses.",
+      "note_ids": [],
+      "assumption": "Lesson commissions alone are insufficient to fund customer acquisition and platform operations."
+     }
+    ],
+    "exhibits": []
+   },
+   "defense": {
+    "arguments": [
+     {
+      "claim": "Add verified background checks and identity screening for tutors before they can list on the site.",
+      "reasoning": "The prosecution is correct that no screening process is mentioned, so parents lack assurance about tutor safety. Requiring background checks and identity verification before tutors can accept bookings directly addresses this gap.",
+      "note_ids": [],
+      "assumption": "The case file does not state any vetting process exists, so I am assuming none is currently planned.",
+      "responds_to": 1
+     },
+     {
+      "claim": "Offer online lessons as an alternative to in-home sessions.",
+      "reasoning": "The prosecution is right that secondary students may resist home lessons after school. Adding online tutoring lets students learn from home without a tutor traveling, fitting around heavy schedules.",
+      "note_ids": [],
+      "assumption": "The case file only mentions home lessons, so I am assuming online delivery is not currently part of the plan.",
+      "responds_to": 2
+     },
+     {
+      "claim": "Introduce a subscription fee for parents alongside the lesson commission.",
+      "reasoning": "The prosecution is correct that commission alone may not cover acquisition and operating costs. A subscription fee creates recurring revenue independent of lesson volume, helping sustain marketing and technology expenses.",
+      "note_ids": [],
+      "assumption": "The case file does not mention any revenue beyond commission, so I am assuming no other pricing exists.",
+      "responds_to": 3
+     }
+    ],
+    "exhibits": []
+   },
+   "question": "Have you spoken to parents of secondary school students about whether they would pay for home or online tutoring, and what did they say?",
+   "answer": "Two tutors I know said they would join. I have not asked parents.",
+   "verdict": {
+    "decision": "fix",
+    "summary": "The idea addresses a real need, but the owner has not spoken to the target users. The owner answered only about tutors, not parents. Safety screening and an online option are necessary fixes before building.",
+    "scores": {
+     "problem": {
+      "score": 6,
+      "reason": "Parents of secondary school students often need tutoring, but the owner has no evidence from parents that this specific problem is frequent or painful."
+     },
+     "market": {
+      "score": 5,
+      "reason": "Parents are reachable through schools and online channels, but the owner has not asked them whether they would pay for home or online tutoring, so willingness to pay is unproven."
+     },
+     "originality": {
+      "score": 4,
+      "reason": "Tutor-matching websites already exist. The case file does not describe a meaningful difference from current options."
+     },
+     "difficulty": {
+      "score": 6,
+      "reason": "Building a booking and payment website is technically straightforward, but adding background checks, identity verification, and safety processes increases operational difficulty."
+     }
+    },
+    "strongest_prosecution": {
+     "argument_number": 1,
+     "why": "The absence of any screening or vetting process is a direct barrier to parents allowing tutors into their homes."
+    },
+    "strongest_defense": {
+     "argument_number": 1,
+     "why": "Requiring background checks and identity verification before tutors can list directly resolves the safety gap raised by the prosecution."
+    },
+    "tests": [
+     {
+      "action": "Interview five parents of secondary school students about whether they have hired a tutor in the past year and what they paid.",
+      "success_sign": "At least three parents say they have hired a tutor and can name a price they paid."
+     },
+     {
+      "action": "Post a simple landing page describing the tutor website and ask visitors for an email address if they want to be notified when it launches.",
+      "success_sign": "At least twenty parents provide an email address within seven days."
+     },
+     {
+      "action": "Ask three local tutors whether they would complete a background check and identity verification before listing on the site.",
+      "success_sign": "All three tutors say yes and name a check they would accept."
+     }
+    ]
+   },
+   "retries": 0
+  },
+  "Smart water bottle|with": {
+   "lang": "en",
+   "case": {
+    "idea": "A bottle with a screen that reminds you to drink and shows a new joke every hour.",
+    "target_user": "Office workers",
+    "revenue": "Selling the bottle and a joke subscription"
+   },
+   "prosecution": {
+    "arguments": [
+     {
+      "claim": "Office workers already have free ways to track water and read jokes.",
+      "reasoning": "Phones and computers already provide hydration reminders and joke content at no cost, so the bottle must offer a clear advantage to change an existing habit.",
+      "note_ids": [
+       "N04"
+      ],
+      "assumption": ""
+     },
+     {
+      "claim": "A joke every hour may not keep users paying month after month.",
+      "reasoning": "The subscription depends on a repeating benefit, but a fixed hourly joke can become repetitive and lose its appeal after the first few weeks.",
+      "note_ids": [
+       "N09"
+      ],
+      "assumption": ""
+     },
+     {
+      "claim": "There is no evidence that office workers currently forget to drink water.",
+      "reasoning": "The case file does not show that office workers face a recent, painful problem with hydration, so demand remains untested.",
+      "note_ids": [
+       "N01"
+      ],
+      "assumption": "The case file contains no user interviews or evidence of a current hydration problem among office workers."
+     }
+    ],
+    "exhibits": [
+     {
+      "id": "N01",
+      "title": "Ask what people did, not what they would do",
+      "text": "People are polite about new ideas, so \"would you use this?\" gets a cheap yes. Ask about the last time the problem happened: what they did, how long it took, what it cost them. If they cannot recall a recent case, the problem may not matter much to them. An idea supported only by compliments has not been tested yet."
+     },
+     {
+      "id": "N04",
+      "title": "People already have a free or familiar way to do this",
+      "text": "The main competitor is often what people do today: a phone, a chat group, a friend, paper, or doing nothing. These are free and familiar, so a new product must be clearly better to make people change. Saying that there are no competitors usually means this habit was overlooked. Compare the idea with the user's present solution, not only with similar products."
+     },
+     {
+      "id": "N09",
+      "title": "Subscriptions need a repeating benefit",
+      "text": "A subscription fits when the user gains something new or continuous each period. If the need ends after one use, people cancel, and a one-time price may be fairer. Check what brings the user back in the second and third month. New sign-ups can hide the fact that earlier customers are leaving."
+     }
+    ]
+   },
+   "defense": {
+    "arguments": [
+     {
+      "claim": "The bottle puts reminders and jokes where the user already drinks, which a phone cannot do.",
+      "reasoning": "The prosecution says free phone apps exist, but the bottle combines hydration tracking and jokes in the object the user holds while drinking, giving it a physical advantage over a separate device.",
+      "note_ids": [
+       "N04"
+      ],
+      "assumption": "",
+      "responds_to": 1
+     },
+     {
+      "claim": "The subscription can add new joke categories or user-submitted jokes to keep the content fresh.",
+      "reasoning": "Hourly jokes may repeat, so rotating sources or letting users submit jokes would maintain a repeating benefit and protect the revenue model.",
+      "note_ids": [],
+      "assumption": "The case file does not describe how jokes are selected or updated.",
+      "responds_to": 2
+     },
+     {
+      "claim": "Office workers drinking at desks face a visible, daily cue that makes the problem easy to test.",
+      "reasoning": "The case file names office workers as the target user, so their workplace setting provides a concrete context to ask about recent forgotten water intake without needing prior evidence.",
+      "note_ids": [
+       "N01"
+      ],
+      "assumption": "",
+      "responds_to": 3
+     }
+    ],
+    "exhibits": [
+     {
+      "id": "N01",
+      "title": "Ask what people did, not what they would do",
+      "text": "People are polite about new ideas, so \"would you use this?\" gets a cheap yes. Ask about the last time the problem happened: what they did, how long it took, what it cost them. If they cannot recall a recent case, the problem may not matter much to them. An idea supported only by compliments has not been tested yet."
+     },
+     {
+      "id": "N04",
+      "title": "People already have a free or familiar way to do this",
+      "text": "The main competitor is often what people do today: a phone, a chat group, a friend, paper, or doing nothing. These are free and familiar, so a new product must be clearly better to make people change. Saying that there are no competitors usually means this habit was overlooked. Compare the idea with the user's present solution, not only with similar products."
+     }
+    ]
+   },
+   "question": "How many office workers have you asked whether they forget to drink water during the workday, and what did they say?",
+   "answer": "I do not know what it would cost to make. I have not tested it.",
+   "verdict": {
+    "decision": "drop",
+    "summary": "The owner has not asked any office workers whether they forget to drink water and has not tested the idea. The problem is unproven, and free phone alternatives already exist. The subscription relies on hourly jokes that can become repetitive. There is no evidence office workers will pay for this bottle.",
+    "scores": {
+     "problem": {
+      "score": 3,
+      "reason": "No evidence office workers forget to drink water or find it painful. The owner has not asked any users."
+     },
+     "market": {
+      "score": 3,
+      "reason": "Office workers are reachable, but there is no evidence they will pay for a bottle and joke subscription when free phone alternatives exist."
+     },
+     "originality": {
+      "score": 4,
+      "reason": "Putting a screen on a bottle is a small physical difference, but phones already provide reminders and jokes at no cost."
+     },
+     "difficulty": {
+      "score": 5,
+      "reason": "Building a screen-equipped bottle and running a joke subscription is feasible but not proven to be worth building."
+     }
+    },
+    "strongest_prosecution": {
+     "argument_number": 3,
+     "why": "It identifies the missing evidence: no office workers have been asked whether they forget to drink water, so demand is untested."
+    },
+    "strongest_defense": {
+     "argument_number": 3,
+     "why": "It correctly notes that office workers at desks provide a concrete setting to test the problem, but the owner has not run that test."
+    },
+    "tests": [
+     {
+      "action": "Ask ten office workers if they forgot to drink water during the last workday and whether they would pay for a bottle that reminds them.",
+      "success_sign": "At least six say they forgot and say they would pay."
+     },
+     {
+      "action": "Show a mockup of the bottle to five office workers and ask if they would buy it for a set price plus a monthly joke fee.",
+      "success_sign": "At least three say they would buy it at that price."
+     },
+     {
+      "action": "Send one joke per hour to five office workers for two days and ask if they want to continue receiving them.",
+      "success_sign": "At least three say they want to continue after day two."
+     }
+    ]
+   },
+   "retries": 0
+  },
+  "Smart water bottle|without": {
+   "lang": "en",
+   "case": {
+    "idea": "A bottle with a screen that reminds you to drink and shows a new joke every hour.",
+    "target_user": "Office workers",
+    "revenue": "Selling the bottle and a joke subscription"
+   },
+   "prosecution": {
+    "arguments": [
+     {
+      "claim": "Office workers may not carry a bottle with a screen throughout the workday.",
+      "reasoning": "A screen-equipped bottle is bulkier and heavier than a normal bottle, making it less likely to be taken to meetings, desks, or break rooms consistently.",
+      "note_ids": [],
+      "assumption": "The case file does not state the bottle's size, weight, or portability."
+     },
+     {
+      "claim": "A joke every hour may become repetitive and lose its appeal quickly.",
+      "reasoning": "Users are likely to stop engaging with the humor after a short period, reducing the value of the subscription.",
+      "note_ids": [],
+      "assumption": "The case file does not state how many jokes are available or how they are refreshed."
+     },
+     {
+      "claim": "Selling hardware plus a subscription requires high upfront costs and ongoing content expenses.",
+      "reasoning": "Producing a screen-equipped bottle involves manufacturing and inventory risk, while maintaining a joke library requires continuous payment to writers or licensing fees.",
+      "note_ids": [],
+      "assumption": "The case file does not provide production costs, margins, or content acquisition terms."
+     }
+    ],
+    "exhibits": []
+   },
+   "defense": {
+    "arguments": [
+     {
+      "claim": "A screen-equipped bottle can still be carried to desks and break rooms like any bottle.",
+      "reasoning": "Bulk and weight do not prevent carrying an item to nearby locations such as a desk or break room.",
+      "note_ids": [],
+      "assumption": "The case file does not state exact weight or dimensions, so I assume the bottle remains portable enough for office use.",
+      "responds_to": 1
+     },
+     {
+      "claim": "Hourly jokes can be refreshed with new content to keep users engaged.",
+      "reasoning": "A subscription can include a rotating joke library so the humor does not repeat too often.",
+      "note_ids": [],
+      "assumption": "The case file does not specify how many jokes exist or how often they are updated, so I assume new jokes can be added regularly.",
+      "responds_to": 2
+     },
+     {
+      "claim": "Hardware and subscription costs can be managed by starting with a small production run.",
+      "reasoning": "Limiting initial inventory reduces manufacturing risk while the joke library grows gradually.",
+      "note_ids": [],
+      "assumption": "The case file does not provide cost figures, so I assume a small initial batch is financially feasible.",
+      "responds_to": 3
+     }
+    ],
+    "exhibits": []
+   },
+   "question": "How many office workers have you shown a prototype or mockup to, and did they say they would carry it to meetings?",
+   "answer": "I do not know what it would cost to make. I have not tested it.",
+   "verdict": {
+    "decision": "drop",
+    "summary": "The owner has not tested the idea with any office workers and does not know the production cost. There is no evidence that users will carry a screen-equipped bottle to meetings or pay for a joke subscription.",
+    "scores": {
+     "problem": {
+      "score": 4,
+      "reason": "Forgetting to drink water is a real but mild issue for office workers. Existing bottles and phone reminders already address it. No evidence shows this is painful enough to justify a screen."
+     },
+     "market": {
+      "score": 3,
+      "reason": "Office workers are reachable, but there is no evidence they will buy a bulky screen bottle or pay for hourly jokes. The owner has not shown a prototype or mockup to any user."
+     },
+     "originality": {
+      "score": 3,
+      "reason": "Water reminders and joke apps already exist. Combining them in a bottle does not create a meaningful difference."
+     },
+     "difficulty": {
+      "score": 6,
+      "reason": "Building a durable screen-equipped bottle and running a content subscription is feasible but non-trivial. The owner does not know the cost."
+     }
+    },
+    "strongest_prosecution": {
+     "argument_number": 1,
+     "why": "A screen-equipped bottle is bulkier and heavier than a normal bottle, making it less likely to be carried to meetings, desks, or break rooms consistently."
+    },
+    "strongest_defense": {
+     "argument_number": 3,
+     "why": "Starting with a small production run can reduce manufacturing risk while the joke library grows gradually."
+    },
+    "tests": [
+     {
+      "action": "Show a cardboard mockup of the bottle to ten office workers and ask if they would carry it to a meeting.",
+      "success_sign": "At least six say they would carry it to meetings."
+     },
+     {
+      "action": "Ask ten office workers if they would pay for a joke subscription on a water bottle.",
+      "success_sign": "At least four say yes and name a price they would pay."
+     },
+     {
+      "action": "Get price quotes from two manufacturers for a small batch of screen-equipped bottles.",
+      "success_sign": "Receive at least one quote with a unit cost below the planned retail price."
+     }
+    ]
+   },
+   "retries": 0
+  }
+ }
+}

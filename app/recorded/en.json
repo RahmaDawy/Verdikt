@@ -1,0 +1,142 @@
+{
+ "lang": "en",
+ "case": {
+  "idea": "Students in one university building list textbooks they have finished with, and others in the same building borrow them for a term.",
+  "target_user": "Second-year engineering students who buy expensive textbooks",
+  "revenue": "A small fee for each borrowed book"
+ },
+ "prosecution": {
+  "arguments": [
+   {
+    "claim": "Students may not have recently borrowed a textbook, so demand is untested.",
+    "reasoning": "The case gives no evidence that second-year engineering students have recently faced the problem of needing a textbook they do not own. Without proof of a recent, painful experience, the idea rests on polite interest rather than real behavior.",
+    "note_ids": [
+     "N01"
+    ],
+    "assumption": ""
+   },
+   {
+    "claim": "The platform needs lenders and borrowers in the same building at the same time.",
+    "reasoning": "A two-sided marketplace fails if one side is missing. The case offers no plan for attracting the first students who list books or the first students who borrow them, so both sides may never show up.",
+    "note_ids": [
+     "N10"
+    ],
+    "assumption": ""
+   },
+   {
+    "claim": "A small per-book fee may not cover the cost of running the service.",
+    "reasoning": "The case states only a small fee per borrowed book and gives no figures for payment processing, book delivery between rooms, or customer support. If costs exceed revenue, adding users increases losses.",
+    "note_ids": [
+     "N13"
+    ],
+    "assumption": ""
+   }
+  ],
+  "exhibits": [
+   {
+    "id": "N01",
+    "title": "Ask what people did, not what they would do",
+    "text": "People are polite about new ideas, so \"would you use this?\" gets a cheap yes. Ask about the last time the problem happened: what they did, how long it took, what it cost them. If they cannot recall a recent case, the problem may not matter much to them. An idea supported only by compliments has not been tested yet."
+   },
+   {
+    "id": "N10",
+    "title": "A platform that connects two groups needs both of them",
+    "text": "This applies to any app or website that connects people who offer something with people who want it, such as sellers and buyers or workers and customers. Customers leave if they find few providers, and providers leave if they find few customers. At the start both groups are missing. Common ways to begin are one small area, finding the first providers by hand, or giving one group a tool that is useful alone. A plan that expects both groups to arrive by themselves is weak."
+   },
+   {
+    "id": "N13",
+    "title": "Each customer must earn more than they cost",
+    "text": "Compare what one customer pays over time with the cost of finding and serving that customer. Include delivery, support, payment fees and any AI usage. If each customer loses money, growth makes the loss larger. Rough numbers on paper are enough to spot trouble early, as long as guesses are marked as guesses."
+   }
+  ]
+ },
+ "defense": {
+  "arguments": [
+   {
+    "claim": "Demand is untested because the case gives no evidence of recent textbook needs.",
+    "reasoning": "The prosecution is right that the case file contains no evidence of recent textbook needs. Repair: ask second-year engineering students in the building about the last time they needed a textbook they did not own, what they did, and what it cost them.",
+    "note_ids": [
+     "N01"
+    ],
+    "assumption": "The case file does not state whether any student has recently needed a textbook they did not own.",
+    "responds_to": 1
+   },
+   {
+    "claim": "The two-sided marketplace lacks a plan to attract the first lenders and borrowers.",
+    "reasoning": "The prosecution is right that no plan exists for attracting the first students on either side. Repair: start by manually asking students in one engineering course to list their finished textbooks before opening borrowing.",
+    "note_ids": [
+     "N10"
+    ],
+    "assumption": "The case file does not describe any method for recruiting the first lenders or borrowers.",
+    "responds_to": 2
+   },
+   {
+    "claim": "A small per-book fee may not cover payment processing, delivery, and support costs.",
+    "reasoning": "The prosecution is right that no cost figures are given. Repair: charge a flat term fee per student instead of a per-book fee, so revenue is predictable and independent of transaction volume.",
+    "note_ids": [],
+    "assumption": "The case file does not state payment processing, delivery, or support costs.",
+    "responds_to": 3
+   }
+  ],
+  "exhibits": [
+   {
+    "id": "N01",
+    "title": "Ask what people did, not what they would do",
+    "text": "People are polite about new ideas, so \"would you use this?\" gets a cheap yes. Ask about the last time the problem happened: what they did, how long it took, what it cost them. If they cannot recall a recent case, the problem may not matter much to them. An idea supported only by compliments has not been tested yet."
+   },
+   {
+    "id": "N10",
+    "title": "A platform that connects two groups needs both of them",
+    "text": "This applies to any app or website that connects people who offer something with people who want it, such as sellers and buyers or workers and customers. Customers leave if they find few providers, and providers leave if they find few customers. At the start both groups are missing. Common ways to begin are one small area, finding the first providers by hand, or giving one group a tool that is useful alone. A plan that expects both groups to arrive by themselves is weak."
+   }
+  ]
+ },
+ "question": "Have you asked second-year engineering students in that building whether they needed a textbook they did not own in the last term, and what did they say?",
+ "answer": "I have not done a proper survey. In my own class, several people said they bought textbooks they used for one term only, and some already borrow from friends in a chat group. I have not asked anyone about paying a fee.",
+ "verdict": {
+  "decision": "fix",
+  "summary": "The idea targets a real pain point for engineering students, but the owner has not verified demand or willingness to pay, and the revenue model is unproven. The owner must test demand and pricing before building.",
+  "scores": {
+   "problem": {
+    "score": 6,
+    "reason": "Engineering textbooks are expensive and often used for one term, which makes the problem plausible. The owner's own class confirms students buy books they use once and already borrow informally. However, there is no evidence that second-year students in the building recently needed a book they did not own, so the score stays at 6."
+   },
+   "market": {
+    "score": 5,
+    "reason": "Users are physically reachable in one building. The owner has not asked anyone about paying a fee, so willingness to pay is unproven. A small per-book fee may not cover costs, and no figures are given."
+   },
+   "originality": {
+    "score": 5,
+    "reason": "Students already borrow from friends in a chat group, so the idea is not meaningfully different from current behavior. A building-wide list adds organization, but the core behavior already exists."
+   },
+   "difficulty": {
+    "score": 4,
+    "reason": "A simple listing and borrowing service is technically easy to build. The hard part is getting both sides to show up and handling payments, delivery, and trust."
+   }
+  },
+  "strongest_prosecution": {
+   "argument_number": 1,
+   "why": "It directly attacks the core assumption: there is no evidence that students in the building have recently faced the problem of needing a textbook they do not own."
+  },
+  "strongest_defense": {
+   "argument_number": 2,
+   "why": "It names a concrete, low-cost repair: manually ask students in one engineering course to list finished textbooks before opening borrowing, which addresses the chicken-and-egg problem without building anything."
+  },
+  "tests": [
+   {
+    "action": "Ask ten second-year engineering students in the building if they needed a textbook they did not own last term, what they did about it, and what it cost them.",
+    "success_sign": "At least six students say they needed a book they did not own and spent money or time to get it."
+   },
+   {
+    "action": "Ask ten second-year engineering students if they would pay a small fee to borrow a textbook from someone in the same building for a term.",
+    "success_sign": "At least four students say yes and name a specific amount they would pay."
+   },
+   {
+    "action": "Ask five students who finished an engineering course last term to list the textbooks they no longer need and leave them in a shared spot in the building.",
+    "success_sign": "At least three students provide a book title and agree to make it available for borrowing."
+   }
+  ]
+ },
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "recorded_on": "2026-12-27"
+}
