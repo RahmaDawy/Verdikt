@@ -1,27 +1,54 @@
-# 🚀 [Tips Hindawi](https://www.tipshindawi.com/) Challenge (nov-dec) 2026
+<img src="docs/header.svg" width="100%" alt="AI Idea Court: a case file opens and a red verdict stamp lands on it">
 
-![A case file opens and a red verdict stamp lands on it](docs/header.svg)
+<div align="center">
 
-> 🏆 This repository is my official submission for the [ **Tips Hindawi** ](https://www.tipshindawi.com/) **Challenge (nov-dec) 2026**.
+# [Tips Hindawi](https://www.tipshindawi.com/) Challenge (Nov–Dec) 2026
 
-## 👤 Participant
+This repository is my official submission for the [**Tips Hindawi**](https://www.tipshindawi.com/) **Challenge (Nov–Dec) 2026**.
 
-| Field            | Value                                |
-| ---------------- | ------------------------------------ |
-| Full Name        | Rahma Asem Dawi                      |
-| Project Name     | AI Idea Court                        |
-| GitHub Username  | [RahmaDawy](https://github.com/RahmaDawy) |
-| Challenge Batch  | June–July 2026                       |
-| Training Program | Large Language Models (LLMs) Program |
-| Organization     | [**Edrak for Ai**](https://edrak4ai.com/en)                         |
+[Overview](#project-overview) &nbsp;|&nbsp; [How to run it](#how-to-run-it) &nbsp;|&nbsp; [Features](#features) &nbsp;|&nbsp; [Folder structure](#folder-structure) &nbsp;|&nbsp; [Demo](#demo) &nbsp;|&nbsp; [Results](#results)
 
----
+</div>
 
-# ▶️ How to run it
+## Participant
 
-The site runs on your own computer at http://localhost:8000. You need an internet connection for live trials and for the first start. The first start downloads about 470 MB for the model that searches the notes, plus the Python packages. Later starts skip this.
+| Field | Value |
+| --- | --- |
+| **Full Name** | Rahma Asem Dawi |
+| **Project Name** | AI Idea Court |
+| **GitHub Username** | [RahmaDawy](https://github.com/RahmaDawy) |
+| **Challenge Batch** | Nov–Dec 2026 |
+| **Training Program** | Large Language Models (LLMs) Program |
+| **Organization** | [**Edrak for Ai**](https://edrak4ai.com/en) |
 
-## Windows
+
+<img src="docs/divider.svg" width="100%" alt="">
+
+## Project Overview
+
+AI Idea Court is a website in English and Arabic that puts a project idea on trial. You file the idea, its target user and how it makes money. An AI Prosecutor attacks it and an AI Defender replies. The Judge asks you one hard question, then rules: **Build it**, **Fix it first** or **Drop it**.
+
+Chatbots often praise weak ideas. Here, one role has the job of finding the weaknesses, and the Judge is told not to flatter.
+
+> [!NOTE]
+> The verdict is an AI opinion, not market research. It can be wrong.
+
+![The trial flow: case file, Prosecutor, Defender, Judge's question, verdict](docs/trial-flow.svg)
+
+
+<img src="docs/divider.svg" width="100%" alt="">
+
+## How to run it
+
+The site runs on your own computer at http://localhost:8000. Choose your system below.
+
+> [!IMPORTANT]
+> The first start needs an internet connection and can take several minutes. It installs the Python packages and downloads about 470 MB for the model that searches the notes. Later starts skip this.
+
+<details open>
+<summary><b>Windows</b></summary>
+
+<br>
 
 1. **Install Python 3.11 or newer** from https://www.python.org/downloads/. In the installer, tick **Add python.exe to PATH**.
 
@@ -56,7 +83,12 @@ The site runs on your own computer at http://localhost:8000. You need an interne
 
 8. **To stop the server**, press `Ctrl+C` in the same window. If Windows asks "Terminate batch job (Y/N)?", type `Y` and press Enter.
 
-## macOS and Linux
+</details>
+
+<details>
+<summary><b>macOS and Linux</b></summary>
+
+<br>
 
 1. **Install Python 3.11 or newer** from https://www.python.org/downloads/. On Ubuntu 24.04 or newer you can use this instead:
 
@@ -96,7 +128,9 @@ The site runs on your own computer at http://localhost:8000. You need an interne
 
 8. **To stop the server**, press `Ctrl+C` in the same terminal.
 
-## If something goes wrong
+</details>
+
+### If something goes wrong
 
 | Problem | What to do |
 | --- | --- |
@@ -108,33 +142,24 @@ The site runs on your own computer at http://localhost:8000. You need an interne
 | **No internet** | The first start and live trials need a connection. Reconnect and try again. The recorded trial works without one. |
 | **"The note-search model could not be loaded"** | The download was interrupted. Check the connection and try the trial again. |
 
----
 
-# 📖 Project Overview
+<img src="docs/divider.svg" width="100%" alt="">
 
-AI Idea Court is a website in English and Arabic that puts a project idea on trial. You file the idea, its target user and how it makes money. An AI Prosecutor attacks it and an AI Defender replies. The Judge asks you one hard question, then rules: **Build it**, **Fix it first** or **Drop it**.
+## Features
 
-Chatbots often praise weak ideas. Here, one role has the job of finding the weaknesses, and the Judge is told not to flatter.
+| Feature | What it does |
+| --- | --- |
+| **A full trial** | Three points against, three replies, one question to you, and a verdict. |
+| **Visible sources** | Each point shows the note it used as an exhibit you can open. |
+| **Labelled assumptions** | A point with no supporting note must say what it assumes. |
+| **Scores with reasons** | Problem, market, originality and difficulty, each out of 10. |
+| **Next steps** | Three tests to run this week, and a verdict card to download as a PNG. |
+| **Easy to try** | Example ideas fill in the form, in both languages. |
+| **A recorded trial** | Replays a real earlier run, labelled as recorded, with no API key. |
+| **English and Arabic** | Arabic has a full right-to-left layout and its own typefaces. |
+| **Motion you can skip** | There is a skip button, and the site respects the reduced-motion setting. |
 
-**The verdict is an AI opinion, not market research. It can be wrong.**
-
-![The trial flow: case file, Prosecutor, Defender, Judge's question, verdict](docs/trial-flow.svg)
-
----
-
-# ✨ Features
-
-* **A full trial:** three points against, three replies, one question to you, and a verdict.
-* **Visible sources:** each point shows the note it used as an exhibit you can open.
-* **Labelled assumptions:** a point with no supporting note must say what it assumes.
-* **Scores with reasons:** problem, market, originality and difficulty, each out of 10.
-* **Next steps:** three tests to run this week, and a verdict card to download as a PNG.
-* **Easy to try:** example ideas fill in the form, in both languages.
-* **A recorded trial:** replays a real earlier run, labelled as recorded, with no API key.
-* **English and Arabic:** Arabic has a full right-to-left layout and its own typefaces.
-* **Motion you can skip:** there is a skip button, and the site respects the reduced-motion setting.
-
-**How the court is kept honest**
+### How the court is kept honest
 
 | Rule | How it is applied |
 | --- | --- |
@@ -147,31 +172,80 @@ Chatbots often praise weak ideas. Here, one role has the job of finding the weak
 
 An answer that breaks a rule is retried once. If it fails again, the site shows an error instead of a verdict.
 
----
 
-# 🛠️ Technologies Used
+<img src="docs/divider.svg" width="100%" alt="">
 
-* **Backend:** Python, FastAPI, Pydantic
-* **AI:** LangChain with NVIDIA's OpenAI-compatible API. The default model is `nvidia/nemotron-3.5-super-vl-120b-a12b`. The address, model and key name can be changed in `.env`
-* **Retrieval (RAG):** 16 short Markdown notes in both languages, written for this project. `intfloat/multilingual-e5-small` turns them into vectors on your computer through FastEmbed, with no key. NumPy finds the closest five by cosine similarity
-* **Frontend:** plain HTML, CSS and JavaScript with the Web Animations API, and no build step
-* **Tests:** pytest with a mocked model, and Playwright for browser checks
+## Technologies Used
 
+| Part | Tools |
+| --- | --- |
+| **Backend** | Python, FastAPI, Pydantic |
+| **AI** | LangChain with NVIDIA's OpenAI-compatible API |
+| **Chat model** | `nvidia/nemotron-3.5-super-vl-120b-a12b`. The address, model and key name can be changed in `.env` |
+| **Note search (RAG)** | `intfloat/multilingual-e5-small`, run on your computer through FastEmbed with no key. NumPy finds the closest five of 16 notes by cosine similarity |
+| **Notes** | 16 short Markdown notes in both languages, written for this project |
+| **Frontend** | Plain HTML, CSS and JavaScript with the Web Animations API, and no build step |
+| **Tests** | pytest with a mocked model, and Playwright for browser checks |
+
+
+<img src="docs/divider.svg" width="100%" alt="">
+
+## Folder Structure
+
+```text
+ai-idea-court/
+├── run.bat                  Starts the site on Windows
+├── run.sh                   Starts the site on macOS and Linux
+├── run.py                   Setup steps shared by both start files
+├── .env.example             Settings to copy into .env
+├── requirements.txt         Exact package versions
+├── requirements.in          Main packages, used to make requirements.txt
+├── requirements-dev.txt     Extra packages for the tests
+├── pytest.ini               Test settings
+│
+├── app/
+│   ├── main.py              Web server, routes and request limits
+│   ├── court.py             The trial, and the checks on every AI answer
+│   ├── prompts.py           Instructions for the Prosecutor, Defender and Judge
+│   ├── schemas.py           The required shape of inputs and AI answers
+│   ├── notes.py             Loads and searches the notes
+│   ├── recordings.py        Saves and loads recorded trials
+│   ├── notes/               16 notes in English and Arabic
+│   ├── recorded/            One real recorded trial per language
+│   └── static/              The website
+│       ├── index.html       Page structure
+│       ├── style.css        Courtroom design, for both text directions
+│       ├── main.js          Runs the trial on the page
+│       ├── motion.js        Animations and the skip button
+│       ├── i18n.js          English and Arabic text
+│       ├── examples.js      Example ideas for the form
+│       ├── card.js          Draws the verdict card
+│       └── favicon.svg      Tab icon
+│
+├── scripts/
+│   ├── compare.py           Runs 5 ideas with and without the notes
+│   ├── record_trial.py      Records a new real trial
+│   └── browser_check.py     Runs live trials in a browser and takes screenshots
+│
+├── tests/
+│   ├── test_court.py        The tests
+│   ├── fakes.py             Stand-ins for the AI models
+│   └── fake_server.py       The site with a mocked model, for layout checks
+│
+├── results/                 Saved answers and table from the comparison
+└── docs/                    Animated SVGs and screenshots
 ```
-run.bat       starts the site on Windows (run.sh on macOS and Linux)
-app/          server, prompts, checks, notes and the website (app/static)
-tests/        tests with a mocked model
-scripts/      comparison, trial recorder and browser check
-docs/         animated SVGs and screenshots
-```
 
----
 
-# ⚙️ Installation
+<img src="docs/divider.svg" width="100%" alt="">
 
-Follow **How to run it** near the top of this page. `run.bat` and `run.sh` create a private environment in `.venv`, install the exact package versions in `requirements.txt`, start the server and open the browser.
+## Installation
 
-**Run the tests** (no key needed). Start the site once first, so the environment exists.
+Follow [How to run it](#how-to-run-it). `run.bat` and `run.sh` create a private environment in `.venv`, install the exact package versions in `requirements.txt`, start the server and open the browser.
+
+### Run the tests
+
+No key is needed. Start the site once first, so the environment exists.
 
 ```powershell
 # Windows
@@ -185,9 +259,10 @@ Follow **How to run it** near the top of this page. `run.bat` and `run.sh` creat
 .venv/bin/python -m pytest
 ```
 
----
 
-# 🚀 Usage
+<img src="docs/divider.svg" width="100%" alt="">
+
+## Usage
 
 1. Choose English or Arabic.
 2. Fill in the case file with any idea, or press an example to fill the form for you. Then press **File the case**.
@@ -197,7 +272,9 @@ Follow **How to run it** near the top of this page. `run.bat` and `run.sh` creat
 
 Every argument, question and verdict is generated live for the idea you typed. If the AI service fails or reaches its limit, the site says so and shows no result.
 
-**Recorded trial:** press **Watch a recorded trial** to replay a real run in either language without a key. The answers to the Judge in these recordings were written for testing. The AI wrote everything else during the run. To record a new one with your key, use `en` or `ar`:
+### Recorded trial
+
+Press **Watch a recorded trial** to replay a real run in either language without a key. The answers to the Judge in these recordings were written for testing. The AI wrote everything else during the run. To record a new one with your key, use `en` or `ar`:
 
 ```powershell
 .venv\Scripts\python scripts\record_trial.py en
@@ -205,79 +282,108 @@ Every argument, question and verdict is generated live for the idea you typed. I
 
 Your text is sent to NVIDIA's API. This site has no database and does not store it.
 
----
 
-# 📸 Demo
+<img src="docs/divider.svg" width="100%" alt="">
+
+## Demo
 
 These screenshots come from live trials in the running app.
 
-| English | Arabic |
-| --- | --- |
-| ![The case form in English](docs/screenshots/en-1440-1-filing.png) | ![The case form in Arabic, right to left](docs/screenshots/ar-1440-1-filing.png) |
-| ![A live English verdict: Fix it first](docs/screenshots/en-1440-6-verdict-only.png) | ![A live Arabic verdict: Fix it first](docs/screenshots/ar-1440-6-verdict-only.png) |
+<table>
+  <tr>
+    <th width="50%">English</th>
+    <th width="50%">Arabic</th>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/en-1440-1-filing.png" alt="The case form in English"></td>
+    <td><img src="docs/screenshots/ar-1440-1-filing.png" alt="The case form in Arabic, right to left"></td>
+  </tr>
+  <tr>
+    <td valign="top"><img src="docs/screenshots/en-1440-6-verdict-only.png" alt="A live English verdict: Fix it first"></td>
+    <td valign="top"><img src="docs/screenshots/ar-1440-6-verdict-only.png" alt="A live Arabic verdict: Fix it first"></td>
+  </tr>
+</table>
 
-**The Prosecutor speaking**
+<div align="center">
 
-![The Prosecutor's points appear while the Defender waits](docs/screenshots/en-1440-3-speaking.png)
+**The Prosecutor speaks while the Defender waits**
 
-| Verdict card | Arabic card | Arabic on a phone |
-| --- | --- | --- |
-| <img src="docs/screenshots/en-1440-7-card.png" width="260" alt="Verdict card in English"> | <img src="docs/screenshots/ar-1440-7-card.png" width="260" alt="Verdict card in Arabic"> | <img src="docs/screenshots/ar-375-6-verdict-only.png" width="160" alt="Arabic verdict on a phone"> |
+<img src="docs/screenshots/en-1440-3-speaking.png" width="85%" alt="The Prosecutor's points appear while the Defender waits">
 
----
+<br><br>
 
-# 📈 Results
+**Verdict cards to download**
 
-**An informal comparison.** The same 5 ideas went through a full trial with the notes and again without them, on 27 December 2026. Each idea had the same fixed answer to the Judge both times. There was one run per row, so small differences may be chance.
+<img src="docs/screenshots/en-1440-7-card.png" width="38%" alt="Verdict card in English"> &nbsp;&nbsp; <img src="docs/screenshots/ar-1440-7-card.png" width="38%" alt="Verdict card in Arabic">
 
-| Idea | Notes | Verdict | Problem | Market | Originality | Difficulty | Points citing a note | Points with an assumption | Retries |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Textbook shelf | with | fix | 6 | 4 | 5 | 3 | 3 of 6 | 6 of 6 | 1 |
-| Textbook shelf | without | fix | 6 | 4 | 4 | 3 | 0 of 6 | 6 of 6 | 0 |
-| Dream social network | with | drop | 2 | 2 | 4 | 5 | 5 of 6 | 1 of 6 | 1 |
-| Dream social network | without | drop | 3 | 3 | 4 | 6 | 0 of 6 | 6 of 6 | 0 |
-| Clinic no-show calls | with | fix | 7 | 4 | 5 | 4 | 5 of 6 | 2 of 6 | 0 |
-| Clinic no-show calls | without | fix | 6 | 4 | 5 | 4 | 0 of 6 | 6 of 6 | 0 |
-| Home tutor marketplace | with | fix | 5 | 5 | 5 | 6 | 6 of 6 | 0 of 6 | 0 |
-| Home tutor marketplace | without | fix | 6 | 5 | 4 | 6 | 0 of 6 | 6 of 6 | 0 |
-| Smart water bottle | with | drop | 3 | 3 | 4 | 5 | 5 of 6 | 2 of 6 | 0 |
-| Smart water bottle | without | drop | 4 | 3 | 3 | 6 | 0 of 6 | 6 of 6 | 0 |
+</div>
 
-**What happened**
+<details>
+<summary><b>See the Arabic verdict on a phone</b></summary>
+
+<br>
+
+<div align="center"><img src="docs/screenshots/ar-375-6-verdict-only.png" width="300" alt="Arabic verdict on a phone"></div>
+
+</details>
+
+
+<img src="docs/divider.svg" width="100%" alt="">
+
+## Results
+
+**An informal comparison.** The same 5 ideas went through a full trial with the notes and again without them, on 27 December 2026. Each idea had the same fixed answer to the Judge both times. There was one run for each version, so small differences may be chance.
+
+Each cell shows **with notes / without notes**. The verdict was the same both times.
+
+| Idea | Verdict | Problem | Market | Originality | Difficulty | Points citing a note |
+| --- | --- | :---: | :---: | :---: | :---: | :---: |
+| **Textbook shelf** | Fix it first | 6 / 6 | 4 / 4 | 5 / 4 | 3 / 3 | 3 of 6 / 0 of 6 |
+| **Dream social network** | Drop it | 2 / 3 | 2 / 3 | 4 / 4 | 5 / 6 | 5 of 6 / 0 of 6 |
+| **Clinic no-show calls** | Fix it first | 7 / 6 | 4 / 4 | 5 / 5 | 4 / 4 | 5 of 6 / 0 of 6 |
+| **Home tutor marketplace** | Fix it first | 5 / 6 | 5 / 5 | 5 / 4 | 6 / 6 | 6 of 6 / 0 of 6 |
+| **Smart water bottle** | Drop it | 3 / 4 | 3 / 3 | 4 / 3 | 5 / 6 | 5 of 6 / 0 of 6 |
+
+The full table, with assumptions and retries, is in [results/comparison.md](results/comparison.md).
+
+### What happened
 
 * **The verdicts did not change.** All 5 ideas got the same decision with and without the notes, and no score moved by more than 1 point.
 * **The arguments changed.** With the notes, 24 of 30 points cited one. For the home tutor marketplace, the Prosecutor raised the commission being avoided and the difficulty of attracting both sides. Without the notes, it raised trust, tired students and running costs instead.
-* **The assumption counts are not a fair contest.** A point without a note must state an assumption, so the "6 of 6" without notes comes from the rule itself.
+* **The assumption counts are not a fair contest.** They are in the full table. A point without a note must state an assumption, so the "6 of 6" without notes comes from the rule itself.
 * **Notes can be misused.** In the clinic trial, the Prosecutor applied the commission note to patients, although the clinic pays a subscription.
 
-So in this small test, the notes made the arguments easier to trace but did not make the verdicts different. Every question, argument and verdict is saved in `results/comparison.json`. Run it yourself with `scripts/compare.py`.
+So in this small test, the notes made the arguments easier to trace but did not make the verdicts different. Every question, argument and verdict is saved in [results/comparison.json](results/comparison.json). Run it yourself with `scripts/compare.py`.
 
-**Known limits seen in real runs**
+### Known limits seen in real runs
 
 * The Judge can overstate an answer. In the English screenshot, "nobody has paid a fee" became "users will not pay for it".
 * The Defender sometimes concedes a point and offers a repair instead of arguing back.
 * In a small check of the note search, 24 of 32 expected notes were among the five retrieved, for 20 test ideas in both languages. The expected matches were chosen by hand, so this is only a rough guide.
 
----
 
-# 🔮 Future Improvements
+<img src="docs/divider.svg" width="100%" alt="">
+
+## Future Improvements
 
 * Let people who work with startups review the notes and add to them.
 * Repeat each comparison several times to see how much the verdicts vary.
 * Ask Arabic-speaking users to review the wording of real Arabic trials.
 
----
 
-# 📚 About the Challenge
+<img src="docs/divider.svg" width="100%" alt="">
 
-This project was developed as part of the [**Tips Hindawi**](https://www.tipshindawi.com/) **Challenge (June–July) 2026**.
+## About the Challenge
+
+This project was developed as part of the [**Tips Hindawi**](https://www.tipshindawi.com/) **Challenge (Nov–Dec) 2026**.
 
 [Tips Hindawi](https://www.tipshindawi.com/) is the internships department of [**Edrak for Ai**](https://edrak4ai.com/en), and the challenge encourages participants to build real-world projects, apply practical skills, and showcase their work through GitHub.
 
 For more information about the challenge, training programs, and upcoming batches, visit the official [Tips Hindawi](https://www.tipshindawi.com/) website.
 
----
 
-# 📄 License
+<img src="docs/divider.svg" width="100%" alt="">
+
+## License
 
 This project is shared for educational and portfolio purposes.
