@@ -4,57 +4,85 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Verdikt</title>
-<meta name="description" content="File a project idea, hear it attacked and defended, answer one hard question, and get an AI verdict.">
+<meta name="description" content="Put your idea on trial: two AI sides argue about it, a Judge questions you, and you get a verdict.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Sans:wght@400;600&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Lalezar&family=Noto+Naskh+Arabic:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="bar">
-  <span class="court-name" data-i18n="name"></span>
+<div class="ticker" id="ticker" role="region" data-i18n-label="tickerLabel">
+  <strong class="ticker-tag" data-i18n="tickerTag"></strong>
+  <div class="ticker-window"><div class="ticker-track"><ul></ul><ul aria-hidden="true"></ul></div></div>
+  <button type="button" id="ticker-pause" data-i18n="pause"></button>
+</div>
+
+<header class="masthead">
+  <p class="ear" data-i18n="simulation"></p>
+  <p class="wordmark" lang="en" dir="ltr"><span data-text="VERDIKT">VERDIKT</span></p>
   <button type="button" id="language" class="plain"></button>
 </header>
 
 <main>
   <section id="filing" class="filing">
-    <div class="opening">
+    <div class="lead">
       <h1 data-i18n="heading"></h1>
-      <p data-i18n="intro"></p>
-      <p class="notice" data-i18n="disclaimer"></p>
+      <p class="deck" data-i18n="intro"></p>
+      <ol class="steps">
+        <li data-i18n="step1"></li><li data-i18n="step2"></li><li data-i18n="step3"></li>
+      </ol>
+      <div class="cast" id="cast">
+        <button type="button" class="portrait prosecutor" data-says="saysProsecutor" aria-expanded="false" aria-controls="bubble">
+          <span class="arch" data-character="prosecutor"></span><span class="plate" data-i18n="prosecutor"></span>
+        </button>
+        <button type="button" class="portrait defender" data-says="saysDefender" aria-expanded="false" aria-controls="bubble">
+          <span class="arch" data-character="defender"></span><span class="plate" data-i18n="defender"></span>
+        </button>
+        <div class="talk">
+          <p class="cue" id="cue" data-i18n="castCue"></p>
+          <div id="bubble" role="status"></div>
+        </div>
+      </div>
+    </div>
+
+    <form id="case-form" class="entry" novalidate>
+      <h2 class="strip" data-i18n="formTitle"></h2>
+      <div class="entry-body">
+        <div class="examples" role="group" aria-labelledby="examples-label">
+          <p id="examples-label" data-i18n="examples"></p>
+          <div id="examples"></div>
+        </div>
+        <div class="field">
+          <label for="idea" data-i18n="ideaLabel"></label>
+          <p class="hint" id="idea-hint" data-i18n="ideaHint"></p>
+          <textarea id="idea" name="idea" rows="3" minlength="20" maxlength="800" required aria-describedby="idea-hint idea-error" dir="auto"></textarea>
+          <p class="field-error" id="idea-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="target_user" data-i18n="userLabel"></label>
+          <p class="hint" id="user-hint" data-i18n="userHint"></p>
+          <input id="target_user" name="target_user" minlength="3" maxlength="300" required autocomplete="off" aria-describedby="user-hint target_user-error" dir="auto">
+          <p class="field-error" id="target_user-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="revenue" data-i18n="revenueLabel"></label>
+          <p class="hint" id="revenue-hint" data-i18n="revenueHint"></p>
+          <input id="revenue" name="revenue" minlength="3" maxlength="300" required autocomplete="off" aria-describedby="revenue-hint revenue-error" dir="auto">
+          <p class="field-error" id="revenue-error" hidden></p>
+        </div>
+        <button type="submit" class="primary" data-i18n="fileCase"></button>
+        <p class="small" data-i18n="privacy"></p>
+      </div>
+    </form>
+
+    <footer class="colophon">
+      <p data-i18n="disclaimer"></p>
       <div id="replay-offer" class="replay-offer" hidden>
         <button type="button" id="replay" class="plain" data-i18n="replay"></button>
         <p data-i18n="replayHint"></p>
       </div>
-    </div>
-    <form id="case-form" class="paper" novalidate>
-      <h2 data-i18n="caseFile"></h2>
-      <div class="examples" role="group" aria-labelledby="examples-label">
-        <p id="examples-label" data-i18n="examples"></p>
-        <div id="examples"></div>
-      </div>
-      <div class="field">
-        <label for="idea" data-i18n="ideaLabel"></label>
-        <p class="hint" id="idea-hint" data-i18n="ideaHint"></p>
-        <textarea id="idea" name="idea" rows="5" minlength="20" maxlength="800" required aria-describedby="idea-hint idea-error" dir="auto"></textarea>
-        <p class="field-error" id="idea-error" hidden></p>
-      </div>
-      <div class="field">
-        <label for="target_user" data-i18n="userLabel"></label>
-        <p class="hint" id="user-hint" data-i18n="userHint"></p>
-        <input id="target_user" name="target_user" minlength="3" maxlength="300" required autocomplete="off" aria-describedby="user-hint target_user-error" dir="auto">
-        <p class="field-error" id="target_user-error" hidden></p>
-      </div>
-      <div class="field">
-        <label for="revenue" data-i18n="revenueLabel"></label>
-        <p class="hint" id="revenue-hint" data-i18n="revenueHint"></p>
-        <input id="revenue" name="revenue" minlength="3" maxlength="300" required autocomplete="off" aria-describedby="revenue-hint revenue-error" dir="auto">
-        <p class="field-error" id="revenue-error" hidden></p>
-      </div>
-      <button type="submit" class="primary" data-i18n="fileCase"></button>
-      <p class="privacy" data-i18n="privacy"></p>
-    </form>
+    </footer>
   </section>
 
   <section id="trial" class="trial" hidden>
@@ -63,55 +91,73 @@
       <button type="button" id="retry" class="plain" data-i18n="retry" hidden></button>
       <button type="button" id="skip" class="plain" data-i18n="skip" hidden></button>
     </div>
-
     <p id="recorded-note" class="recorded-note" hidden><span data-i18n="recordedNote"></span> <bdi id="recorded-source"></bdi></p>
-    <div class="folder">
-      <article class="paper docket" id="docket">
-        <h2 data-i18n="caseFile"></h2>
-        <dl>
-          <div><dt data-i18n="ideaLabel"></dt><dd id="d-idea" dir="auto"></dd></div>
-          <div><dt data-i18n="userLabel"></dt><dd id="d-user" dir="auto"></dd></div>
-          <div><dt data-i18n="revenueLabel"></dt><dd id="d-revenue" dir="auto"></dd></div>
-        </dl>
-      </article>
-      <div class="cover" id="cover" aria-hidden="true" hidden><span data-i18n="caseFile"></span></div>
-    </div>
+
+    <article class="docket" id="docket">
+      <h2 data-i18n="caseFile"></h2>
+      <dl>
+        <div class="wide"><dt data-i18n="ideaLabel"></dt><dd id="d-idea" dir="auto"></dd></div>
+        <div><dt data-i18n="userLabel"></dt><dd id="d-user" dir="auto"></dd></div>
+        <div><dt data-i18n="revenueLabel"></dt><dd id="d-revenue" dir="auto"></dd></div>
+      </dl>
+    </article>
 
     <div class="counsel">
-      <article class="side" id="prosecution">
-        <div class="paper"><h2 data-i18n="prosecutor"></h2><ol class="points"></ol></div>
+      <article class="side prosecutor" id="prosecution">
+        <header><span class="arch" data-character="prosecutor"></span>
+          <div><h2 class="plate" data-i18n="prosecutor"></h2><p data-i18n="roleProsecutor"></p></div></header>
+        <ol class="points"></ol>
       </article>
-      <article class="side" id="defense">
-        <div class="paper"><h2 data-i18n="defender"></h2><ol class="points"></ol></div>
+      <article class="side defender" id="defense">
+        <header><span class="arch" data-character="defender"></span>
+          <div><h2 class="plate" data-i18n="defender"></h2><p data-i18n="roleDefender"></p></div></header>
+        <ol class="points"></ol>
       </article>
     </div>
 
-    <form id="stand" class="paper stand" novalidate hidden>
-      <h2 data-i18n="judgeAsks"></h2>
-      <p id="question" class="question"></p>
-      <label for="answer" data-i18n="answerLabel"></label>
-      <textarea id="answer" rows="4" maxlength="800" required dir="auto" aria-describedby="answer-error"></textarea>
-      <p class="field-error" id="answer-error" hidden></p>
-      <button type="submit" id="give-answer" class="primary" data-i18n="giveAnswer"></button>
+    <form id="stand" class="stand" novalidate hidden>
+      <h2 class="strip" data-i18n="interview"></h2>
+      <div class="qa">
+        <p class="who" data-i18n="judge"></p>
+        <p id="question" class="question"></p>
+        <label class="who" for="answer" data-i18n="answerLabel"></label>
+        <div>
+          <textarea id="answer" rows="4" maxlength="800" required dir="auto" aria-describedby="answer-error"></textarea>
+          <p class="field-error" id="answer-error" hidden></p>
+          <button type="submit" id="give-answer" class="primary" data-i18n="giveAnswer"></button>
+        </div>
+      </div>
     </form>
 
-    <article id="verdict" class="paper verdict" hidden>
-      <h2 tabindex="-1" data-i18n="verdict"></h2>
-      <div class="ruling">
-        <p id="summary"></p>
-        <p id="stamp" class="stamp"></p>
+    <article id="verdict" class="verdict" hidden>
+      <div class="front" id="front">
+        <header class="front-head">
+          <p class="wordmark" lang="en" dir="ltr">VERDIKT</p>
+          <p class="front-label"><strong id="front-recorded" data-i18n="recordedTag" hidden></strong> <span data-i18n="simulation"></span></p>
+        </header>
+        <h2 id="headline" tabindex="-1"></h2>
+        <div class="ruling">
+          <p id="summary"></p>
+          <p id="stamp" class="stamp"></p>
+        </div>
+        <table class="scores">
+          <caption data-i18n="scoresTitle"></caption>
+          <thead><tr><th scope="col" data-i18n="colMeasure"></th><th scope="col" data-i18n="colScore"></th><th scope="col" data-i18n="colReason"></th></tr></thead>
+          <tbody id="scores"></tbody>
+        </table>
+        <div class="strongest">
+          <section class="against"><h3 data-i18n="strongestProsecution"></h3><div id="best-prosecution"></div></section>
+          <section class="for"><h3 data-i18n="strongestDefense"></h3><div id="best-defense"></div></section>
+        </div>
+        <section class="next">
+          <h3 data-i18n="tests"></h3>
+          <ol id="tests" class="tests"></ol>
+        </section>
+        <p class="front-foot" data-i18n="disclaimer"></p>
       </div>
-      <div id="scores" class="scores"></div>
-      <div class="strongest">
-        <section><h3 data-i18n="strongestProsecution"></h3><div id="best-prosecution"></div></section>
-        <section><h3 data-i18n="strongestDefense"></h3><div id="best-defense"></div></section>
-      </div>
-      <h3 data-i18n="tests"></h3>
-      <ol id="tests" class="tests"></ol>
-      <p class="notice" data-i18n="disclaimer"></p>
       <div class="actions">
         <button type="button" id="download" class="primary" data-i18n="download"></button>
-        <button type="button" id="again" class="secondary" data-i18n="again"></button>
+        <button type="button" id="again" class="plain" data-i18n="again"></button>
       </div>
       <p id="download-error" class="field-error" role="alert" data-i18n="downloadError" hidden></p>
     </article>

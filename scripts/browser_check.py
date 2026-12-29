@@ -45,13 +45,19 @@ def run(page, base, out, lang, width, height):
     page.click("#case-form button[type=submit]")
     page.wait_for_timeout(750)
     shot("2-opening", full=False)
-    page.wait_for_selector("#prosecution.speaking .exhibit:not(.unsaid)", timeout=150_000)
+    page.wait_for_selector("#defense.speaking .clip:nth-child(2):not(.unsaid)", timeout=300_000)
     shot("3-speaking", full=False)
     page.wait_for_selector("#stand:not([hidden])", timeout=300_000)
     page.wait_for_timeout(700)
-    shot("4-stand")
+    shot("4-stand", full=False)
     page.fill("#answer", answer)
     page.click("#stand button")
+    for _ in range(3):  # The court throws out answers that break its rules, so press "Try again" as a user would.
+        page.wait_for_selector("#verdict:not([hidden]), #retry:not([hidden])", timeout=150_000)
+        if page.is_hidden("#retry"):
+            break
+        print(f"{name}: pressed Try again after:", page.inner_text("#status-text"))
+        page.click("#retry")
     page.wait_for_selector("#verdict:not([hidden])", timeout=150_000)
     page.wait_for_selector("#status-text[data-i18n=s_done]", timeout=30_000)
     shot("5-verdict")
@@ -68,13 +74,16 @@ def main():
     parser.add_argument("base")
     parser.add_argument("out", type=Path)
     parser.add_argument("--channel", default="msedge")
+    parser.add_argument("--widths", type=int, nargs="+", default=[1440, 375])
+    parser.add_argument("--langs", nargs="+", default=["en", "ar"], choices=["en", "ar"])
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     failed = False
     with sync_playwright() as p:
         browser = p.chromium.launch(channel=args.channel)
-        for lang in ("en", "ar"):
-            for width, height in ((1440, 900), (375, 812)):
+        for lang in args.langs:
+            for width in args.widths:
+                height = 900 if width >= 900 else 812
                 page = browser.new_page(viewport={"width": width, "height": height})
                 try:
                     problems = run(page, args.base, args.out, lang, width, height)

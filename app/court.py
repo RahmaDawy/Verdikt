@@ -153,7 +153,7 @@ class Court:
 
     def _ask(self, role: str, schema: type[BaseModel], lang: str, data: dict,
              check: Callable[[BaseModel], None]) -> BaseModel:
-        """Calls the model, validates the answer, and retries once."""
+        """Calls the model, validates the answer, and retries once, or twice for stray words in Arabic."""
         prompt = ChatPromptTemplate.from_messages([
             ("system", role),
             ("human", "<data>\n{data}\n</data>{correction}"),
@@ -162,9 +162,11 @@ class Court:
             schema, method="json_schema", include_raw=True)
         correction = ""
         failure = CourtError("model_output", 502)
-        for attempt in range(2):
+        attempt, retries_allowed = 0, 1
+        while attempt <= retries_allowed:
             if attempt:
                 self.retries += 1
+            attempt += 1
             try:
                 result = chain.invoke({
                     "language": prompts.LANGUAGE_NAMES[lang],
@@ -188,8 +190,10 @@ class Court:
                 check(parsed)
                 return parsed
             except ValueError as exc:  # includes pydantic.ValidationError
-                log.warning("%s rejected (attempt %d): %s", schema.__name__, attempt + 1, type(exc).__name__)
+                log.warning("%s rejected (attempt %d): %s", schema.__name__, attempt, type(exc).__name__)
                 failure = CourtError(getattr(exc, "code", "model_output"), 502)
+                if lang == "ar" and isinstance(exc, StrayWords):
+                    retries_allowed = 2
                 correction = ("\n\nYour previous answer was rejected by a validator: "
                               + _as_data({"reason": str(exc)[:500]}) + "\nAnswer again and fix it.")
         raise failure

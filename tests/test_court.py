@@ -243,14 +243,28 @@ def test_stray_words_in_english():
             check_stray_words([text], "en", "My app")
 
 
-def test_stray_words_get_one_retry_then_a_clear_error(setup):
+def test_stray_words_in_arabic_get_two_retries_then_a_clear_error(setup):
     bad = {"arguments": [point(claim="الموظف today مشغول")] * 3}
     body = {"lang": "ar", "case": CASE | {"idea": "تطبيق يذكّر الطلاب بإعادة الكتب المستعارة"}}
-    client, llm, _ = setup([bad, None])
-    assert client.post("/api/prosecution", json=body).status_code == 200
-    assert "today" in llm.prompts[1][1].content
-    client, llm, _ = setup([bad, bad])
-    assert client.post("/api/prosecution", json=body).json() == {"error": "stray_words"}
+    for failures in (1, 2):
+        client, llm, court = setup([bad] * failures + [None])
+        assert client.post("/api/prosecution", json=body).status_code == 200
+        assert len(llm.prompts) == failures + 1 and court.retries == failures
+        assert "today" in llm.prompts[failures][1].content
+    client, llm, _ = setup([bad] * 3)
+    r = client.post("/api/prosecution", json=body)
+    assert (r.status_code, r.json()) == (502, {"error": "stray_words"})
+    assert len(llm.prompts) == 3
+
+
+def test_other_failures_still_get_one_retry(setup):
+    stray = {"arguments": [point(claim="The word محكمة is stray")] * 3}
+    client, llm, _ = setup([stray] * 3)
+    assert client.post("/api/prosecution", json={"lang": "en", "case": CASE}).json() == {"error": "stray_words"}
+    assert len(llm.prompts) == 2
+    unknown_note = {"arguments": [point(["N99"], claim="حجة")] * 3}
+    client, llm, _ = setup([unknown_note] * 3)
+    assert client.post("/api/prosecution", json={"lang": "ar", "case": CASE}).json() == {"error": "model_output"}
     assert len(llm.prompts) == 2
 
 

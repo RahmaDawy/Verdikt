@@ -1,7 +1,7 @@
-import { words } from "./i18n.js";
+import { headline, words } from "./i18n.js";
 
-const W = 1080, H = 1350, PAD = 90;
-const ROOM = "#12332a", PAPER = "#f1f0e8", INK = "#161a17", RULE = "#b9baac", RED = "#b01e23";
+const W = 1080, H = 1350, PAD = 84;
+const PAPER = "#f4f0e6", INK = "#111111", RULE = "#c9c2b2", RED = "#e5321b", GREY = "#5a554b";
 
 function wrap(ctx, text, width, maxLines) {
   const lines = [];
@@ -20,12 +20,12 @@ function wrap(ctx, text, width, maxLines) {
   return lines;
 }
 
-/** Draws the verdict on a canvas, in the language of the trial, and saves it as a PNG. */
+/** Draws the front page on a canvas, in the language of the trial, and saves it as a PNG. */
 export async function downloadCard(trial) {
   const t = words[trial.lang], rtl = trial.lang === "ar", v = trial.verdict;
-  const serif = rtl ? "Amiri" : "Newsreader", sans = rtl ? "IBM Plex Sans Arabic" : "IBM Plex Sans";
+  const head = rtl ? "Lalezar" : "Anton", body = rtl ? "Noto Naskh Arabic" : "Source Serif 4";
   // The sample needs words in the trial's language, or the browser skips the Arabic part of the fonts.
-  await Promise.all([`400 40px "${serif}"`, `${rtl ? 700 : 600} 40px "${serif}"`, `400 30px "${sans}"`, `600 30px "${sans}"`]
+  await Promise.all(['400 40px "Anton"', `400 40px "${head}"`, `400 30px "${body}"`, `700 30px "${body}"`]
     .map((font) => document.fonts.load(font, t.name + t.verdict)));
 
   const canvas = document.createElement("canvas");
@@ -33,52 +33,71 @@ export async function downloadCard(trial) {
   const ctx = canvas.getContext("2d");
   ctx.direction = rtl ? "rtl" : "ltr";
   const start = rtl ? W - PAD : PAD, end = rtl ? PAD : W - PAD, width = W - PAD * 2;
-  const bold = rtl ? 700 : 600;
+  const upper = (text) => (rtl ? text : text.toUpperCase());
   const write = (text, x, y, font, align = "start", color = INK) => {
     ctx.font = font; ctx.textAlign = align; ctx.fillStyle = color; ctx.fillText(text, x, y);
   };
-  const block = (text, y, font, lineHeight, maxLines) => {
+  const block = (text, y, font, lineHeight, maxLines, color) => {
     ctx.font = font;
-    for (const line of wrap(ctx, text, width, maxLines)) { write(line, start, y, font); y += lineHeight; }
+    for (const line of wrap(ctx, text, width, maxLines)) { write(line, start, y, font, "start", color); y += lineHeight; }
     return y;
   };
-  const rule = (y) => { ctx.fillStyle = RULE; ctx.fillRect(PAD, y, width, 2); };
+  const rule = (y, height = 2, color = INK) => { ctx.fillStyle = color; ctx.fillRect(PAD, y, width, height); };
 
-  ctx.fillStyle = ROOM; ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = PAPER; ctx.fillRect(40, 40, W - 80, H - 80);
-  write(t.name, start, 130, `${bold} 46px "${serif}"`);
-  write(trial.recorded ? t.recordedTag.replace(".", "") : t.verdict, end, 130, `400 36px "${serif}"`, "end");
-  rule(160);
-  block(trial.case.idea, 225, `400 38px "${serif}"`, 52, 3);
+  ctx.fillStyle = INK; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = PAPER; ctx.fillRect(28, 28, W - 56, H - 56);
 
+  // Masthead
+  ctx.direction = "ltr";
+  write("VERDIKT", start, 138, '400 84px "Anton"', rtl ? "right" : "left");
+  ctx.direction = rtl ? "rtl" : "ltr";
+  write(t.simulation, end, trial.recorded ? 94 : 124, `700 28px "${body}"`, "end");
+  if (trial.recorded) write(t.recordedTag.replace(".", ""), end, 134, `400 28px "${body}"`, "end");
+  rule(160, 5); rule(169, 2);
+
+  // Headline: the largest size that leaves room for the stamp
+  const title = upper(headline(trial.lang, v.decision, trial.case.idea));
+  let size = 104, bottom;
+  do {
+    size -= 4;
+    ctx.font = `400 ${size}px "${head}"`;
+    bottom = 176 + size * (1.54 + 1.14 * (wrap(ctx, title, width, 99).length - 1));
+  } while (bottom > 558 && size > 40);
+  block(title, 176 + size * 1.12, ctx.font, size * 1.14, 9);
+
+  // Stamp
+  const stamp = upper(t[v.decision]);
   ctx.save();
-  ctx.translate(W / 2, 470);
-  ctx.rotate(-6 * Math.PI / 180);
-  ctx.font = `${bold} 104px "${serif}"`;
-  const stampWidth = ctx.measureText(t[v.decision]).width + 90;
-  ctx.strokeStyle = RED; ctx.lineWidth = 9;
-  ctx.strokeRect(-stampWidth / 2, -82, stampWidth, 164);
-  ctx.textBaseline = "middle";
-  write(t[v.decision], 0, 6, ctx.font, "center", RED);
+  ctx.font = `400 84px "${head}"`;
+  const stampWidth = ctx.measureText(stamp).width + 80;
+  ctx.translate(W / 2, Math.min(bottom + 92, 668 - stampWidth * 0.06)); // A wide tilted stamp needs more room below.
+  ctx.rotate(-5 * Math.PI / 180);
+  ctx.strokeStyle = RED;
+  ctx.lineWidth = 9; ctx.strokeRect(-stampWidth / 2, -62, stampWidth, 124);
+  ctx.lineWidth = 3; ctx.strokeRect(-stampWidth / 2 - 11, -73, stampWidth + 22, 146);
+  const box = ctx.measureText(stamp);
+  write(stamp, 0, (box.actualBoundingBoxAscent - box.actualBoundingBoxDescent) / 2, ctx.font, "center", RED);
   ctx.restore();
 
-  block(v.summary, 645, `400 30px "${sans}"`, 44, 4);
-  rule(825);
+  // Ruling and scores sit on the bottom of the page, so any headline length fits above them
+  rule(738, 4);
+  block(v.summary, 790, `400 30px "${body}"`, rtl ? 48 : 42, 4);
+  rule(968, 4);
   ["problem", "market", "originality", "difficulty"].forEach((name, i) => {
-    const y = 890 + i * 82, { score } = v.scores[name];
-    write(t[name], start, y, `600 32px "${sans}"`);
+    const row = 1016 + i * 50, { score } = v.scores[name];
+    write(t[name], start, row, `700 30px "${body}"`);
     for (let n = 0; n < 10; n++) {
-      const x = rtl ? W - PAD - 270 - n * 50 - 42 : PAD + 270 + n * 50;
-      ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.strokeRect(x, y - 25, 42, 26);
-      if (n < score) { ctx.fillStyle = INK; ctx.fillRect(x, y - 25, 42, 26); }
+      const x = rtl ? W - PAD - 220 - n * 58 - 50 : PAD + 220 + n * 58;
+      ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.strokeRect(x, row - 24, 50, 24);
+      if (n < score) { ctx.fillStyle = INK; ctx.fillRect(x, row - 24, 50, 24); }
     }
     ctx.direction = "ltr";
-    write(`${score}/10`, end, y, `600 32px "${sans}"`, rtl ? "left" : "right");
+    write(`${score}/10`, end, row, '400 34px "Anton"', rtl ? "left" : "right");
     ctx.direction = rtl ? "rtl" : "ltr";
   });
-  write(t.difficultyNote, start, 1172, `400 24px "${sans}"`);
-  rule(1200);
-  block(t.disclaimer, 1248, `400 26px "${sans}"`, 38, 2);
+  write(`${t.difficulty}: ${t.difficultyNote}`, start, 1212, `400 24px "${body}"`, "start", GREY);
+  rule(1232, 2, RULE);
+  block(t.disclaimer, 1274, `400 26px "${body}"`, 36, 1);
 
   const blob = await new Promise((done) => canvas.toBlob(done, "image/png"));
   if (!blob) throw new Error("Canvas export failed");

@@ -1,12 +1,14 @@
-<img src="docs/header.svg" width="100%" alt="Verdikt: a case file opens and a red verdict stamp lands on it">
+<img src="docs/header.svg" width="100%" alt="A front page prints the name Verdikt, then a red stamp reading Fix it first slams down">
 
 <div align="center">
+
+**Put your idea on trial: two AI sides argue, a Judge questions you, and you get a verdict.**
 
 # [Tips Hindawi](https://www.tipshindawi.com/) Challenge (Nov–Dec) 2026
 
 This repository is my official submission for the [**Tips Hindawi**](https://www.tipshindawi.com/) **Challenge (Nov–Dec) 2026**.
 
-[Overview](#project-overview) &nbsp;|&nbsp; [How to run it](#how-to-run-it) &nbsp;|&nbsp; [Features](#features) &nbsp;|&nbsp; [Folder structure](#folder-structure) &nbsp;|&nbsp; [Demo](#demo) &nbsp;|&nbsp; [Results](#results)
+[Overview](#project-overview) &nbsp;|&nbsp; [Characters](#meet-the-characters) &nbsp;|&nbsp; [How to run it](#how-to-run-it) &nbsp;|&nbsp; [Features](#features) &nbsp;|&nbsp; [Folder structure](#folder-structure) &nbsp;|&nbsp; [Demo](#demo) &nbsp;|&nbsp; [Results](#results)
 
 </div>
 
@@ -26,14 +28,27 @@ This repository is my official submission for the [**Tips Hindawi**](https://www
 
 ## Project Overview
 
-Verdikt is a website in English and Arabic that puts a project idea on trial. You file the idea, its target user and how it makes money. An AI Prosecutor attacks it and an AI Defender replies. The Judge asks you one hard question, then rules: **Build it**, **Fix it first** or **Drop it**.
+Verdikt is a website in English and Arabic that puts a project idea on trial and prints the result as a front page. You write the idea, who it is for and how it makes money. An AI Prosecutor attacks it and an AI Defender replies. The Judge asks you one hard question, then rules: **Build it**, **Fix it first** or **Drop it**.
 
 Chatbots often praise weak ideas. Here, one role has the job of finding the weaknesses, and the Judge is told not to flatter.
 
 > [!NOTE]
-> The verdict is an AI opinion, not market research. It can be wrong.
+> The front page is an AI simulation, not real news. The verdict is an AI opinion, not market research, and it can be wrong.
 
-![The trial flow: case file, Prosecutor, Defender, Judge's question, verdict](docs/trial-flow.svg)
+<img src="docs/trial-flow.svg" width="100%" alt="How it works: your idea, then the trial, then your answer, then the verdict">
+
+### Meet the characters
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="docs/prosecutor.svg" width="220" alt="The Prosecutor: a man in glasses and a vermilion robe, holding a case file and raising a finger"></td>
+    <td width="50%" align="center"><img src="docs/defender.svg" width="220" alt="The Defender: a woman in gold earrings and a blue robe, holding a law book and opening her hand"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Prosecutor.</b> Attacks your idea and looks for reasons it could fail.</td>
+    <td align="center"><b>Defender.</b> Stands up for your idea and answers the doubts.</td>
+  </tr>
+</table>
 
 
 <img src="docs/divider.svg" width="100%" alt="">
@@ -150,14 +165,14 @@ The site runs on your own computer at http://localhost:8000. Choose your system 
 | Feature | What it does |
 | --- | --- |
 | **A full trial** | Three points against, three replies, one question to you, and a verdict. |
-| **Visible sources** | Each point shows the note it used as an exhibit you can open. |
+| **Visible sources** | Each point shows the note it used as a footnote you can open. |
 | **Labelled assumptions** | A point with no supporting note must say what it assumes. |
 | **Scores with reasons** | Problem, market, originality and difficulty, each out of 10. |
-| **Next steps** | Three tests to run this week, and a verdict card to download as a PNG. |
+| **Next steps** | Three small tests to run, and a front page to download as a PNG. |
 | **Easy to try** | Example ideas fill in the form, in both languages. |
 | **A recorded trial** | Replays a real earlier run, labelled as recorded, with no API key. |
-| **English and Arabic** | Arabic has a full right-to-left layout and its own typefaces. |
-| **Motion you can skip** | There is a skip button, and the site respects the reduced-motion setting. |
+| **English and Arabic** | Arabic has a full right-to-left layout and its own typefaces: Lalezar for headlines and Noto Naskh Arabic for text. |
+| **Motion you can skip** | You can pause the news ticker, skip the trial animations, or use the reduced-motion setting. |
 
 ### How the court is kept honest
 
@@ -170,7 +185,7 @@ The site runs on your own computer at http://localhost:8000. Choose your system 
 | No invented competitors, quotes or sources | Prompt only. Code cannot fully check this, so read the arguments critically |
 | User text is data, not instructions | It is escaped inside a data block, and the prompts say to ignore instructions in it. This lowers the risk but cannot remove it |
 
-An answer that breaks a rule is retried once. If it fails again, the site shows an error instead of a verdict.
+An answer that breaks a rule is retried once, or up to twice when an Arabic answer contains stray foreign words. If every attempt fails, the site shows an error instead of a result.
 
 
 <img src="docs/divider.svg" width="100%" alt="">
@@ -214,12 +229,15 @@ Verdikt/
 │   ├── recorded/            One real recorded trial per language
 │   └── static/              The website
 │       ├── index.html       Page structure
-│       ├── style.css        Courtroom design, for both text directions
+│       ├── style.css        Front-page design, for both text directions
 │       ├── main.js          Runs the trial on the page
 │       ├── motion.js        Animations and the skip button
 │       ├── i18n.js          English and Arabic text
 │       ├── examples.js      Example ideas for the form
-│       ├── card.js          Draws the verdict card
+│       ├── card.js          Draws the front page to download
+│       ├── characters.js    The two characters and their speech bubbles
+│       ├── prosecutor.svg   Drawing of the Prosecutor
+│       ├── defender.svg     Drawing of the Defender
 │       └── favicon.svg      Tab icon
 │
 ├── scripts/
@@ -265,10 +283,10 @@ No key is needed. Start the site once first, so the environment exists.
 ## Usage
 
 1. Choose English or Arabic.
-2. Fill in the case file with any idea, or press an example to fill the form for you. Then press **File the case**.
-3. Read both sides. Open an exhibit to see the note behind a point.
+2. Write any idea, or press an example to fill the form for you. Then press **Start the trial**.
+3. Read both sides. Open a footnote to see the note behind a point.
 4. Answer the Judge.
-5. Read the verdict, plan the three tests, and download the card if you want it.
+5. Read your front page, plan the three next steps, and download the page as an image if you want it.
 
 Every argument, question and verdict is generated live for the idea you typed. If the AI service fails or reaches its limit, the site says so and shows no result.
 
@@ -287,7 +305,7 @@ Your text is sent to NVIDIA's API. This site has no database and does not store 
 
 ## Demo
 
-These screenshots come from live trials in the running app.
+Every picture here is a screenshot of the running app or an image it made. The verdicts and front pages come from live trials on 29 December 2026. Pictures from the recorded trial are marked.
 
 <table>
   <tr>
@@ -295,35 +313,41 @@ These screenshots come from live trials in the running app.
     <th width="50%">Arabic</th>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/en-1440-1-filing.png" alt="The case form in English"></td>
-    <td><img src="docs/screenshots/ar-1440-1-filing.png" alt="The case form in Arabic, right to left"></td>
+    <td><img src="docs/screenshots/en-1440-1-filing.png" alt="First screen in English: the Verdikt masthead, the two characters and the idea form"></td>
+    <td><img src="docs/screenshots/ar-1440-1-filing.png" alt="First screen in Arabic, laid out right to left"></td>
   </tr>
   <tr>
-    <td valign="top"><img src="docs/screenshots/en-1440-6-verdict-only.png" alt="A live English verdict: Fix it first"></td>
-    <td valign="top"><img src="docs/screenshots/ar-1440-6-verdict-only.png" alt="A live Arabic verdict: Fix it first"></td>
+    <td valign="top"><img src="docs/screenshots/en-1440-6-verdict-only.png" alt="A live English verdict on a front page, stamped Fix it first"></td>
+    <td valign="top"><img src="docs/screenshots/ar-1440-6-verdict-only.png" alt="A live Arabic verdict on a front page, stamped Drop it"></td>
   </tr>
 </table>
 
 <div align="center">
 
-**The Prosecutor speaks while the Defender waits**
+**The two sides argue, with an open footnote** (recorded trial)
 
-<img src="docs/screenshots/en-1440-3-speaking.png" width="85%" alt="The Prosecutor's points appear while the Defender waits">
+<img src="docs/screenshots/en-1440-3-speaking.png" width="85%" alt="Arguments from the Prosecutor and Defender as torn newspaper clippings">
 
 <br><br>
 
-**Verdict cards to download**
+**The Judge questions you** (live trial)
 
-<img src="docs/screenshots/en-1440-7-card.png" width="38%" alt="Verdict card in English"> &nbsp;&nbsp; <img src="docs/screenshots/ar-1440-7-card.png" width="38%" alt="Verdict card in Arabic">
+<img src="docs/screenshots/en-1440-4-stand.png" width="85%" alt="The Judge's question in a box titled Witness interview">
+
+<br><br>
+
+**Front pages to download** (live trials)
+
+<img src="docs/screenshots/en-1440-7-card.png" width="38%" alt="Downloaded front page in English"> &nbsp;&nbsp; <img src="docs/screenshots/ar-1440-7-card.png" width="38%" alt="Downloaded front page in Arabic">
 
 </div>
 
 <details>
-<summary><b>See the Arabic verdict on a phone</b></summary>
+<summary><b>See it on a phone</b> (the verdict is from the recorded trial)</summary>
 
 <br>
 
-<div align="center"><img src="docs/screenshots/ar-375-6-verdict-only.png" width="300" alt="Arabic verdict on a phone"></div>
+<div align="center"><img src="docs/screenshots/en-375-1-filing.png" width="300" alt="First screen in English on a phone"> &nbsp;&nbsp; <img src="docs/screenshots/ar-375-6-verdict-only.png" width="300" alt="Arabic front page on a phone, from the recorded trial"></div>
 
 </details>
 
@@ -357,7 +381,8 @@ So in this small test, the notes made the arguments easier to trace but did not 
 
 ### Known limits seen in real runs
 
-* The Judge can overstate an answer. In the English screenshot, "nobody has paid a fee" became "users will not pay for it".
+* The Judge can overstate an answer. In the English screenshot, "nobody has paid a fee" became "zero willingness to pay among eight classmates".
+* The model sometimes mixes foreign words into Arabic. While these screenshots were made, one Arabic trial had its verdict rejected twice for this, so the site showed an error and no verdict. A second trial worked. Arabic answers now get one more retry, which makes this less likely but does not rule it out.
 * The Defender sometimes concedes a point and offers a repair instead of arguing back.
 * In a small check of the note search, 24 of 32 expected notes were among the five retrieved, for 20 test ideas in both languages. The expected matches were chosen by hand, so this is only a rough guide.
 

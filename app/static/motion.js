@@ -13,6 +13,13 @@ export async function play(el, frames, options) {
   try { await animation.finished; } catch { /* cancelled */ } finally { running.delete(animation); }
 }
 
+/** Sets a block of text the way a press does: one whole line at a time. */
+export function typeset(el) {
+  const lines = Math.max(1, Math.round(el.offsetHeight / parseFloat(getComputedStyle(el).lineHeight)));
+  return play(el, [{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0 0)" }],
+    { duration: Math.min(lines * 130, 1300), easing: `steps(${lines}, start)` });
+}
+
 /** Runs one scene. The skip button is shown only while the scene is moving. */
 export async function scene(run) {
   skipped = false;
