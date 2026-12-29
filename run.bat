@@ -1,5 +1,5 @@
 @echo off
-rem Starts AI Idea Court on Windows.
+rem Starts Verdikt on Windows.
 cd /d "%~dp0"
 
 rem "py" is the official launcher. "python" can be a Microsoft Store shortcut, so both are tested.

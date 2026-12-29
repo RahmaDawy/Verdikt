@@ -1,4 +1,4 @@
-<img src="docs/header.svg" width="100%" alt="AI Idea Court: a case file opens and a red verdict stamp lands on it">
+<img src="docs/header.svg" width="100%" alt="Verdikt: a case file opens and a red verdict stamp lands on it">
 
 <div align="center">
 
@@ -15,7 +15,7 @@ This repository is my official submission for the [**Tips Hindawi**](https://www
 | Field | Value |
 | --- | --- |
 | **Full Name** | Rahma Asem Dawi |
-| **Project Name** | AI Idea Court |
+| **Project Name** | Verdikt |
 | **GitHub Username** | [RahmaDawy](https://github.com/RahmaDawy) |
 | **Challenge Batch** | Nov–Dec 2026 |
 | **Training Program** | Large Language Models (LLMs) Program |
@@ -26,7 +26,7 @@ This repository is my official submission for the [**Tips Hindawi**](https://www
 
 ## Project Overview
 
-AI Idea Court is a website in English and Arabic that puts a project idea on trial. You file the idea, its target user and how it makes money. An AI Prosecutor attacks it and an AI Defender replies. The Judge asks you one hard question, then rules: **Build it**, **Fix it first** or **Drop it**.
+Verdikt is a website in English and Arabic that puts a project idea on trial. You file the idea, its target user and how it makes money. An AI Prosecutor attacks it and an AI Defender replies. The Judge asks you one hard question, then rules: **Build it**, **Fix it first** or **Drop it**.
 
 Chatbots often praise weak ideas. Here, one role has the job of finding the weaknesses, and the Judge is told not to flatter.
 
@@ -55,7 +55,7 @@ The site runs on your own computer at http://localhost:8000. Choose your system 
 2. **Download the project.** On the GitHub page choose **Code > Download ZIP**, then right-click the ZIP and choose **Extract All**. Or use git, with the address from the **Code** button:
 
    ```powershell
-   git clone https://github.com/RahmaDawy/ai-idea-court
+   git clone https://github.com/RahmaDawy/Verdikt
    ```
 
 3. **Open the project folder**, the one that contains `run.bat`. Click the address bar of the folder window, type `powershell` and press Enter.
@@ -99,7 +99,7 @@ The site runs on your own computer at http://localhost:8000. Choose your system 
 2. **Download the project.** On the GitHub page choose **Code > Download ZIP** and unzip it. Or use git, with the address from the **Code** button:
 
    ```bash
-   git clone https://github.com/RahmaDawy/ai-idea-court
+   git clone https://github.com/RahmaDawy/Verdikt
    ```
 
 3. **Open a terminal in the project folder**, the one that contains `run.sh`. Type `cd` and a space, drag the folder into the terminal, and press Enter.
@@ -193,7 +193,7 @@ An answer that breaks a rule is retried once. If it fails again, the site shows 
 ## Folder Structure
 
 ```text
-ai-idea-court/
+Verdikt/
 ├── run.bat                  Starts the site on Windows
 ├── run.sh                   Starts the site on macOS and Linux
 ├── run.py                   Setup steps shared by both start files

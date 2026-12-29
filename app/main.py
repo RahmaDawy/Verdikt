@@ -22,7 +22,7 @@ from .schemas import DefenseRequest, Lang, ProsecutionRequest, QuestionRequest, 
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 MAX_BODY_BYTES = 64_000
 
-app = FastAPI(title="AI Idea Court", docs_url=None, redoc_url=None, openapi_url=None)
+app = FastAPI(title="Verdikt", docs_url=None, redoc_url=None, openapi_url=None)
 
 
 def setting(name: str, default: str) -> str:

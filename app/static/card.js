@@ -24,8 +24,9 @@ function wrap(ctx, text, width, maxLines) {
 export async function downloadCard(trial) {
   const t = words[trial.lang], rtl = trial.lang === "ar", v = trial.verdict;
   const serif = rtl ? "Amiri" : "Newsreader", sans = rtl ? "IBM Plex Sans Arabic" : "IBM Plex Sans";
+  // The sample needs words in the trial's language, or the browser skips the Arabic part of the fonts.
   await Promise.all([`400 40px "${serif}"`, `${rtl ? 700 : 600} 40px "${serif}"`, `400 30px "${sans}"`, `600 30px "${sans}"`]
-    .map((font) => document.fonts.load(font, t.name)));
+    .map((font) => document.fonts.load(font, t.name + t.verdict)));
 
   const canvas = document.createElement("canvas");
   canvas.width = W; canvas.height = H;
@@ -83,7 +84,7 @@ export async function downloadCard(trial) {
   if (!blob) throw new Error("Canvas export failed");
   const link = document.createElement("a");
   link.href = URL.createObjectURL(blob);
-  link.download = `idea-court-verdict-${trial.lang}.png`;
+  link.download = `verdikt-verdict-${trial.lang}.png`;
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
 }

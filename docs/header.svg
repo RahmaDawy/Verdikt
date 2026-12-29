@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="t d">
-<title id="t">AI Idea Court</title><desc id="d">A case file opens on a courtroom wall and a red verdict stamp lands on it.</desc>
+<title id="t">Verdikt</title><desc id="d">A case file opens on a courtroom wall and a red verdict stamp lands on it.</desc>
 <style>
 .serif{font-family:Newsreader,Georgia,"Times New Roman",serif;fill:#161a17}
 .sans{font-family:"IBM Plex Sans","Segoe UI",Arial,sans-serif}
@@ -19,7 +19,7 @@
 <rect width="1200" height="420" fill="#12332a"/>
 <path d="M150 0V420M300 0V420M450 0V420M600 0V420M750 0V420M900 0V420M1050 0V420" stroke="#0c251e" stroke-width="2"/>
 <path d="M0 392H1200M0 400H1200" stroke="#24493e" stroke-width="3"/>
-<text x="70" y="180" class="serif" style="fill:#dfe5da" font-size="76" font-weight="600">AI Idea Court</text>
+<text x="70" y="180" class="serif" style="fill:#dfe5da" font-size="76" font-weight="600">Verdikt</text>
 <text x="70" y="240" class="sans" font-size="27" fill="#dfe5da">Your idea is attacked, defended,</text>
 <text x="70" y="276" class="sans" font-size="27" fill="#dfe5da">questioned and judged.</text>
 <g class="sheet">

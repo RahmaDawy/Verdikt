@@ -1,6 +1,6 @@
 export const words = {
   en: {
-    name: "AI Idea Court", switchTo: "العربية",
+    name: "Verdikt", switchTo: "العربية",
     heading: "Put your idea on trial",
     intro: "A Prosecutor attacks it, a Defender answers, and the Judge asks you one hard question before ruling.",
     disclaimer: "The verdict is an AI opinion, not market research. It can be wrong.",
@@ -52,7 +52,7 @@ export const words = {
     e_network: "The site's server is not running. Start it again with run.bat or run.sh, then try again.",
   },
   ar: {
-    name: "محكمة الأفكار", switchTo: "English",
+    name: "Verdikt", switchTo: "English",
     heading: "ضع فكرتك أمام المحكمة",
     intro: "يهاجمها الادعاء، ويرد عليه الدفاع، ثم يسألك القاضي سؤالًا صعبًا واحدًا قبل أن يحكم.",
     disclaimer: "الحكم رأي من الذكاء الاصطناعي وليس بحثًا للسوق، وقد يكون خاطئًا.",

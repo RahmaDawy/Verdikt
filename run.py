@@ -1,4 +1,4 @@
-"""Prepares and starts AI Idea Court. Use run.bat (Windows) or run.sh (macOS/Linux).
+"""Prepares and starts Verdikt. Use run.bat (Windows) or run.sh (macOS/Linux).
 
 Uses only the standard library, because it runs before the packages are installed.
 """
@@ -138,7 +138,7 @@ def open_browser_when_ready(server: subprocess.Popen) -> None:
         except OSError:
             time.sleep(0.5)
             continue
-        print(f"\nAI Idea Court is running at {URL}\nTo stop it, press Ctrl+C in this window.\n", flush=True)
+        print(f"\nVerdikt is running at {URL}\nTo stop it, press Ctrl+C in this window.\n", flush=True)
         if not os.environ.get("NO_BROWSER"):
             webbrowser.open(URL)
         return

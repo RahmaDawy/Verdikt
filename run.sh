@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Starts AI Idea Court on macOS and Linux.
+# Starts Verdikt on macOS and Linux.
 cd "$(dirname "$0")" || exit 1
 
 for candidate in python3 python3.14 python3.13 python3.12 python3.11 python; do
